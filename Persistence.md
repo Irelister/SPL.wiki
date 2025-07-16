@@ -1,7 +1,3 @@
-Here are all relevant **SPL queries for T1505.003 – Server Software Component: Web Shell**, formatted for Splunk using **Bro/Zeek/Corelight logs**. This technique involves adversaries placing web shells on vulnerable web servers, often via file upload, remote admin interface, or exploiting vulnerabilities.
-
----
-
 <details><summary>T1505.003 – Server Software Component: Web Shell</summary>
 
 <br>
@@ -71,13 +67,3 @@ index=bro sourcetype=corelight_http
 ```
 
 </details>
-
----
-
-These queries help detect **web shell deployment and interaction**, which commonly follow initial access or exploitation. They work best when paired with:
-
-* Known-good server path baselines
-* Web request frequency analysis
-* File integrity monitoring
-
-Let me know if you'd like this converted into a **Splunk dashboard**, **alerting rules**, or integrated with other MITRE detections.
