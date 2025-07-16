@@ -140,12 +140,7 @@ index=bro sourcetype=corelight_smb_files
 | search filename IN ("groups.xml", "group_policy", "GroupMembership.log")
 | stats count by id.orig_h, filename
 ```
-
 </details>
-
-Here are all relevant **SPL queries for T1069.002 – Permission Groups Discovery: Domain Groups**, formatted in a clean `<details>` block and based on **Bro/Zeek/Corelight** logs. This technique involves an adversary querying domain-level group memberships — often via LDAP, Kerberos, or RPC — to understand user privileges and roles in the domain.
-
----
 
 <details><summary>T1069.002 – Permission Groups Discovery: Domain Groups</summary>
 
