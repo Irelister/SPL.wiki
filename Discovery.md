@@ -71,6 +71,78 @@ index=bro sourcetype=corelight_dns
 
 </details>
 
+<details><summary>T1069.001 – Permission Groups Discovery: Local Groups</summary>
+
+<br>
+
+1. SMB connections to admin shares (suggests probing for administrative access)
+
+```spl
+index=bro sourcetype=corelight_smb
+| where path IN ("ADMIN$", "C$", "IPC$")
+| stats count by id.orig_h, id.resp_h, path
+```
+
+2. NTLM authentication attempts where domain and local usernames differ (possible enumeration)
+
+```spl
+index=bro sourcetype=corelight_ntlm
+| eval user_type=if(match(username,"^.*\\.*$"),"domain","local")
+| stats count by id.orig_h, user_type, username
+```
+
+3. Kerberos TGS-REQs for host-based services (e.g., `cifs/hostname`) that imply group membership checks
+
+```spl
+index=bro sourcetype=corelight_kerberos
+| where request_type="TGS_REQ" AND service IN ("cifs", "host", "rpcss")
+| stats count by id.orig_h, service, client
+```
+
+4. LDAP (TCP 389 or 636) connections to multiple internal hosts — could be scanning for user/group info
+
+```spl
+index=bro sourcetype=corelight_conn
+| where id.resp_p IN (389, 636)
+| stats dc(id.resp_h) as ldap_targets by id.orig_h
+| where ldap_targets > 3
+```
+
+5. Repeated SMB connections with quick disconnects (suggests group or rights probing)
+
+```spl
+index=bro sourcetype=corelight_conn
+| where service="smb" AND duration < 3
+| stats dc(id.resp_h) as targets by id.orig_h
+| where targets > 5
+```
+
+6. DNS lookups for AD-related or internal group enumeration names
+
+```spl
+index=bro sourcetype=corelight_dns
+| where query IN ("_ldap._tcp.*", "_kerberos._tcp.*", "ad.domain.local", "domaincontroller")
+| stats count by orig_h, query
+```
+
+7. Authentication attempts against services typically used for group membership checks (e.g., RPC/135)
+
+```spl
+index=bro sourcetype=corelight_conn
+| where id.resp_p=135 AND proto="tcp"
+| stats count by id.orig_h, id.resp_h
+```
+
+8. SMB file access to known group-related configuration or policy files
+
+```spl
+index=bro sourcetype=corelight_smb_files
+| search filename IN ("groups.xml", "group_policy", "GroupMembership.log")
+| stats count by id.orig_h, filename
+```
+
+</details>
+
 <details><summary>T1082 – System Information Discovery</summary>
 
 <br>
