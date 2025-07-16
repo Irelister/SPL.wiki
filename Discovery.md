@@ -143,6 +143,80 @@ index=bro sourcetype=corelight_smb_files
 
 </details>
 
+Here are all relevant **SPL queries for T1069.002 – Permission Groups Discovery: Domain Groups**, formatted in a clean `<details>` block and based on **Bro/Zeek/Corelight** logs. This technique involves an adversary querying domain-level group memberships — often via LDAP, Kerberos, or RPC — to understand user privileges and roles in the domain.
+
+---
+
+<details><summary>T1069.002 – Permission Groups Discovery: Domain Groups</summary>
+
+<br>
+
+1. LDAP connections to domain controllers (group enumeration)
+
+```spl
+index=bro sourcetype=corelight_conn
+| where id.resp_p IN (389, 636)
+| stats dc(id.resp_h) as ldap_hosts by id.orig_h
+| where ldap_hosts > 1
+```
+
+2. Kerberos TGS-REQ for `ldap/` or `krbtgt` services — often used to query AD group info
+
+```spl
+index=bro sourcetype=corelight_kerberos
+| where request_type="TGS_REQ" AND service IN ("ldap", "krbtgt")
+| stats count by id.orig_h, client, service
+```
+
+3. AS-REQ or TGS-REQs from unusual clients or service principals (group lookup tooling)
+
+```spl
+index=bro sourcetype=corelight_kerberos
+| stats count by id.orig_h, request_type, client, service
+| where count > 5
+```
+
+4. DNS queries for AD-related service discovery (common during domain group enumeration)
+
+```spl
+index=bro sourcetype=corelight_dns
+| where query IN ("_ldap._tcp.dc._msdcs.*", "_kerberos._tcp.*", "_gc._tcp.*")
+| stats count by orig_h, query
+```
+
+5. SMB connections to `NETLOGON` or `SYSVOL` shares (access to domain group policy data)
+
+```spl
+index=bro sourcetype=corelight_smb
+| where path IN ("SYSVOL", "NETLOGON")
+| stats count by id.orig_h, id.resp_h, path
+```
+
+6. NTLM authentications to multiple domain controllers — could indicate scripted group queries
+
+```spl
+index=bro sourcetype=corelight_ntlm
+| stats dc(id.resp_h) as dc_count by id.orig_h
+| where dc_count > 2
+```
+
+7. HTTP-based queries to domain controller APIs (some AD web interfaces expose group info)
+
+```spl
+index=bro sourcetype=corelight_http
+| search uri IN ("/adws/", "/group", "/memberof", "/users", "/DirectoryService")
+| stats count by id.orig_h, uri
+```
+
+8. RPC/135 connections to domain controllers (remote enumeration via WMI/DCOM)
+
+```spl
+index=bro sourcetype=corelight_conn
+| where id.resp_p=135 AND proto="tcp"
+| stats count by id.orig_h, id.resp_h
+```
+</details>
+
 <details><summary>T1082 – System Information Discovery</summary>
 
 <br>
