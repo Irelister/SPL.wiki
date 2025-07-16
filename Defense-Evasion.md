@@ -1,3 +1,72 @@
+<details><summary>T1070.001 – Indicator Removal on Host: Clear Windows Event Logs</summary>
+
+<br>
+
+1. **RPC/DCOM (TCP/135) connections to hosts commonly used for remote admin tasks (may precede log clearing)**
+
+```spl
+index=bro sourcetype=corelight_conn
+| where id.resp_p=135 AND proto="tcp"
+| stats count by id.orig_h, id.resp_h
+```
+
+2. **SMB sessions with administrative shares (`ADMIN$`) accessed repeatedly**
+
+```spl
+index=bro sourcetype=corelight_smb
+| where path="ADMIN$"
+| stats count by id.orig_h, id.resp_h
+```
+
+3. **Kerberos TGS-REQs for service tickets to `cifs/` or `host/` services (remote administration)**
+
+```spl
+index=bro sourcetype=corelight_kerberos
+| where request_type="TGS_REQ" AND service IN ("cifs", "host")
+| stats count by id.orig_h, client, service
+```
+
+4. **NTLM authentications to administrative shares or services**
+
+```spl
+index=bro sourcetype=corelight_ntlm
+| stats count by id.orig_h, id.resp_h, username
+| where username IN ("Administrator", "admin", "root")
+```
+
+5. **HTTP POST requests to web admin panels (possible remote management)**
+
+```spl
+index=bro sourcetype=corelight_http method=POST
+| regex uri=".*(admin|manage|eventlog|logs).*"
+| stats count by id.orig_h, uri
+```
+
+6. **Repeated short RPC sessions indicative of remote commands (could correlate with log clearing commands)**
+
+```spl
+index=bro sourcetype=corelight_conn
+| where id.resp_p=135 AND duration < 3
+| stats count by id.orig_h, id.resp_h
+```
+
+7. **SMB file write activity targeting event log files (rare but possible)**
+
+```spl
+index=bro sourcetype=corelight_smb_files
+| search filename IN ("*.evt", "*.evtx")
+| stats count by id.orig_h, filename
+```
+
+8. **DNS queries for internal admin hosts or domain controllers (preparatory reconnaissance)**
+
+```spl
+index=bro sourcetype=corelight_dns
+| where query IN ("dc01.domain.local", "admin.domain.local", "fileserver.domain.local")
+| stats count by id.orig_h, query
+```
+</details>
+
 <details><summary>T1564 – Hide Artifacts</summary>
 
 <br>
