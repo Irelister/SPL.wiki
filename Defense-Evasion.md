@@ -1,6 +1,15 @@
+## Description
+
+## Detection
+
+
 <details><summary>T1070.001 – Indicator Removal on Host: Clear Windows Event Logs</summary>
 
 <br>
+
+## Description
+
+## Detection
 
 1. **RPC/DCOM (TCP/135) connections to hosts commonly used for remote admin tasks (may precede log clearing)**
 
