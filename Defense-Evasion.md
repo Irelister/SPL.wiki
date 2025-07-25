@@ -142,7 +142,7 @@ index=bro sourcetype=corelight_ssl
 </details>
 
 
-## Description
+### Description
 
 The adversary is trying to avoid being detected.
 
