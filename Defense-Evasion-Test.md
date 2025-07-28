@@ -15,7 +15,7 @@ Adversaries may circumvent mechanisms designed to control elevate privileges to 
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -193,7 +193,7 @@ Any standard user can use the <code>runas</code> command, and the Windows API fu
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -329,7 +329,7 @@ BITS upload functionalities can also be used to perform [Exfiltration Over Alter
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -350,7 +350,7 @@ An adversary may take advantage of that <code>build</code> API to build a custom
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -377,7 +377,7 @@ Adversaries may use the information learned from these debugger checks during au
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -400,7 +400,7 @@ Sometimes a user's action may be required to open it for deobfuscation or decryp
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -421,7 +421,7 @@ Containers can be deployed by various means, such as via Docker's <code>create</
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -442,7 +442,7 @@ Utilities, such as `NinjaCopy`, exist to perform these actions in PowerShell.(Ci
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -472,7 +472,7 @@ Adversaries may temporarily modify domain or tenant policy, carry out a maliciou
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -543,7 +543,7 @@ Adversaries may abuse absent or weakly configured SPF, SKIM, and/or DMARC polici
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -566,7 +566,7 @@ Adversaries may identify and block certain user-agents to evade defenses and nar
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -639,7 +639,7 @@ There have also been examples of vulnerabilities in public cloud infrastructure 
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -662,7 +662,7 @@ Adversaries may also change permissions of symbolic links. For example, malware 
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -729,7 +729,7 @@ Adversaries may also attempt to hide artifacts associated with malicious behavio
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -1074,7 +1074,7 @@ There are many ways an adversary may hijack the flow of execution, including by 
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -1400,7 +1400,7 @@ Adversaries may also impair routine operations that contribute to defensive hygi
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -1702,7 +1702,7 @@ There is the potential for multiple victims in campaigns involving impersonation
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -1723,7 +1723,7 @@ Removal of these indicators may interfere with event collection, reporting, or o
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -1995,7 +1995,7 @@ Adversaries may abuse these features for [Defense Evasion](https://attack.mitre.
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -2016,7 +2016,7 @@ Renaming abusable system utilities to evade security monitoring is also a form o
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -2278,7 +2278,7 @@ Adversaries may maliciously modify a part of this process to either reveal crede
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -2519,7 +2519,7 @@ Permissions gained from the modification of infrastructure components may bypass
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -2651,7 +2651,7 @@ In AWS environments, adversaries with appropriate permissions in a given account
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -2678,7 +2678,7 @@ Finally, Registry modifications may also include actions to hide keys, such as p
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -2699,7 +2699,7 @@ To change the operating system, the adversary typically only needs to affect thi
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -2778,7 +2778,7 @@ When an adversary takes control of such a boundary device, they can bypass its p
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -2828,7 +2828,7 @@ Adversaries may also abuse [Command Obfuscation](https://attack.mitre.org/techni
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -3248,7 +3248,7 @@ For example, adversaries can add a malicious application path to the `~/Library/
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -3269,7 +3269,7 @@ Adversaries may overwrite data in boot drivers or firmware such as BIOS (Basic I
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -3402,7 +3402,7 @@ More sophisticated samples may perform multiple process injections to segment mo
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -3732,7 +3732,7 @@ Reflective code injection is very similar to [Process Injection](https://attack.
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -3755,7 +3755,7 @@ This technique may bypass system logging and security monitors such as security 
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -3776,7 +3776,7 @@ Rootkits or rootkit enabling functionality may reside at the user or kernel leve
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -3797,7 +3797,7 @@ Adversaries may attempt to subvert these trust mechanisms. The method adversarie
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -3977,7 +3977,7 @@ Similarly, on Linux systems adversaries may abuse trusted binaries such as <code
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -4318,7 +4318,7 @@ Adversaries may use trusted scripts, often signed with certificates, to proxy th
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -4395,7 +4395,7 @@ This technique may also enable [Forced Authentication](https://attack.mitre.org/
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -4422,7 +4422,7 @@ Adversaries may also use the Wake-on-LAN feature to turn on powered off systems.
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -4489,7 +4489,7 @@ Smart App Control is a feature of Windows that blocks applications it considers 
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -4583,7 +4583,7 @@ An example of adversary use of unused AWS regions is to mine cryptocurrency thro
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -4607,7 +4607,7 @@ Caching alternate authentication material allows the system to verify an identit
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -4732,7 +4732,7 @@ The overlap of permissions for local, domain, and cloud accounts across a networ
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -4845,7 +4845,7 @@ Adversaries may use several methods to accomplish [Virtualization/Sandbox Evasio
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -4941,7 +4941,7 @@ Adversaries can compromise and manipulate devices that perform encryption of net
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
 
@@ -5019,7 +5019,6 @@ Command-line examples:(Citation: XSL Bypass Mar 2019)(Citation: LOLBAS Wmic)
 <details><summary>SPL</summary>
 
 ```spl
->>
+
 ```
 </details>
-
