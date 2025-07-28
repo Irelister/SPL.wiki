@@ -1,4 +1,4 @@
-## MITRE Slunk Queries
+## MITRE Splunk Queries
 
 <br>
 
