@@ -1,142 +1,3 @@
-<details><summary>T1070.001 – Indicator Removal on Host: Clear Windows Event Logs</summary>
-
-<br>
-
-1. **RPC/DCOM (TCP/135) connections to hosts commonly used for remote admin tasks (may precede log clearing)**
-
-```spl
-index=bro sourcetype=corelight_conn
-| where id.resp_p=135 AND proto="tcp"
-| stats count by id.orig_h, id.resp_h
-```
-
-2. **SMB sessions with administrative shares (`ADMIN$`) accessed repeatedly**
-
-```spl
-index=bro sourcetype=corelight_smb
-| where path="ADMIN$"
-| stats count by id.orig_h, id.resp_h
-```
-
-3. **Kerberos TGS-REQs for service tickets to `cifs/` or `host/` services (remote administration)**
-
-```spl
-index=bro sourcetype=corelight_kerberos
-| where request_type="TGS_REQ" AND service IN ("cifs", "host")
-| stats count by id.orig_h, client, service
-```
-
-4. **NTLM authentications to administrative shares or services**
-
-```spl
-index=bro sourcetype=corelight_ntlm
-| stats count by id.orig_h, id.resp_h, username
-| where username IN ("Administrator", "admin", "root")
-```
-
-5. **HTTP POST requests to web admin panels (possible remote management)**
-
-```spl
-index=bro sourcetype=corelight_http method=POST
-| regex uri=".*(admin|manage|eventlog|logs).*"
-| stats count by id.orig_h, uri
-```
-
-6. **Repeated short RPC sessions indicative of remote commands (could correlate with log clearing commands)**
-
-```spl
-index=bro sourcetype=corelight_conn
-| where id.resp_p=135 AND duration < 3
-| stats count by id.orig_h, id.resp_h
-```
-
-7. **SMB file write activity targeting event log files (rare but possible)**
-
-```spl
-index=bro sourcetype=corelight_smb_files
-| search filename IN ("*.evt", "*.evtx")
-| stats count by id.orig_h, filename
-```
-
-8. **DNS queries for internal admin hosts or domain controllers (preparatory reconnaissance)**
-
-```spl
-index=bro sourcetype=corelight_dns
-| where query IN ("dc01.domain.local", "admin.domain.local", "fileserver.domain.local")
-| stats count by id.orig_h, query
-```
-</details>
-
-<details><summary>T1564 – Hide Artifacts</summary>
-
-<br>
-
-1. **Steganography-like behavior: file downloads with media types but suspicious sizes**
-
-```spl
-index=bro sourcetype=corelight_http
-| where uri IN ("*.jpg", "*.png", "*.gif", "*.bmp", "*.mp3", "*.mp4")
-| stats avg(resp_body_len) as avg_size, count by uri
-| where avg_size > 5000000  // unusually large for media
-```
-
-2. **High-entropy file uploads or downloads (indicates possible data hiding/encryption)**
-
-```spl
-index=bro sourcetype=corelight_files
-| where entropy > 7.5
-| stats count by fuid, source, mime_type, filename
-```
-
-3. **HTTP requests to static images with parameters (suspicious use of cover files)**
-
-```spl
-index=bro sourcetype=corelight_http
-| regex uri=".*\.(jpg|png|bmp)\?.*"
-| stats count by id.orig_h, uri
-```
-
-4. **SMB file writes of hidden or suspicious filenames (e.g., starting with `.` or reserved names)**
-
-```spl
-index=bro sourcetype=corelight_smb_files
-| regex filename="^\..*|.*com\d{3}\.sys|.*ntuser.*"
-| stats count by id.orig_h, id.resp_h, filename
-```
-
-5. **Access to files with alternate data streams (Windows-specific artifact hiding)**
-
-```spl
-index=bro sourcetype=corelight_smb_files
-| search filename="*:*"
-| stats count by id.orig_h, id.resp_h, filename
-```
-
-6. **Files transferred to hidden directories (`$Recycle.Bin`, `System Volume Information`, etc.)**
-
-```spl
-index=bro sourcetype=corelight_smb_files
-| regex path=".*(\\\$Recycle\.Bin\\|\\System Volume Information\\|\\\.shadow\\).*"
-| stats count by id.orig_h, path
-```
-
-7. **DNS tunneling for covert communication (data hiding via DNS)**
-
-```spl
-index=bro sourcetype=corelight_dns
-| where strlen(query) > 50 AND query matches "[a-zA-Z0-9]{20,}"
-| stats count by id.orig_h, query
-```
-
-8. **TLS connections with uncommon JA3/JA3S hashes (used to hide identity or toolset)**
-
-```spl
-index=bro sourcetype=corelight_ssl
-| stats count by ja3, ja3s
-| where count < 5
-```
-</details>
-
 The adversary is trying to avoid being detected.
 
 Defense Evasion consists of techniques that adversaries use to avoid detection throughout their compromise. Techniques used for defense evasion include uninstalling/disabling security software or obfuscating/encrypting data and scripts. Adversaries also leverage and abuse trusted processes to hide and masquerade their malware. Other tactics’ techniques are cross-listed here when those techniques include the added benefit of subverting defenses. 
@@ -7707,42 +7568,143 @@ Configure robust, consistent account activity audit policies across the enterpri
 >> 
 >> Application access tokens are used to make authorized API requests on behalf of a user or service and are commonly used to access resources in cloud, container-based applications, and software-as-a-service (SaaS).(Citation: Auth0 - Why You Should Always Use Access Tokens to Secure APIs Sept 2019) 
 >> 
->> OAuth is one commonly implemented framework that issues tokens to users for access to systems. These frameworks are used collaboratively to verify the user and determine what actions the user is allowed to perform. Once identity is established, the token allows actions to be authorized, without passing the actual credentials of the user. Therefore, compromise of the token can grant the adversary access to resources of other sites through a malicious application.(Citation: okta)
->> 
->> For example, with a cloud-based email service, once an OAuth access token is granted to a malicious application, it can potentially gain long-term access to features of the user account if a "refresh" token enabling background access is awarded.(Citation: Microsoft Identity Platform Access 2019) With an OAuth access token an adversary can use the user-granted REST API to perform functions such as email searching and contact enumeration.(Citation: Staaldraad Phishing with OAuth 2017)
->> 
->> Compromised access tokens may be used as an initial step in compromising other services. For example, if a token grants access to a victim’s primary email, the adversary may be able to extend access to all other services which the target subscribes by triggering forgotten password routines. In AWS and GCP environments, adversaries can trigger a request for a short-lived access token with the privileges of another user account.(Citation: Google Cloud Service Account Credentials)(Citation: AWS Temporary Security Credentials) The adversary can then use this token to request data or perform actions the original account could not. If permissions for this feature are misconfigured – for example, by allowing all users to request a token for a particular account - an adversary may be able to gain initial access to a Cloud Account or escalate their privileges.(Citation: Rhino Security Labs Enumerating AWS Roles)
->> 
->> Direct API access through a token negates the effectiveness of a second authentication factor and may be immune to intuitive countermeasures like changing passwords.  For example, in AWS environments, an adversary who compromises a user’s AWS API credentials may be able to use the `sts:GetFederationToken` API call to create a federated user session, which will have the same permissions as the original user but may persist even if the original user credentials are deactivated.(Citation: Crowdstrike AWS User Federation Persistence) Additionally, access abuse over an API channel can be difficult to detect even from the service provider end, as the access can still align well with a legitimate workflow.
->>
->></details>
->>
->><details><summary>Detection</summary>
->>
->> Monitor access token activity for abnormal use and permissions granted to unusual or suspicious applications and APIs. Additionally, administrators should review logs for calls to the AWS Security Token Service (STS) and usage of GCP service accounts in order to identify anomalous actions.(Citation: AWS Logging IAM Calls)(Citation: GCP Monitoring Service Account Usage)
->>
->></details>
->>
->><details><summary>Data Sources</summary>
->>
->>- Web Credential: Web Credential Usage
->></details>
->
->><details><summary>SPL</summary>
->>
->>```spl
->>
->>```
->></details>
->
-></details>
->
-><details><summary>T1550.002 - Use Alternate Authentication Material: Pass the Hash</summary>
->
-><br>
->
->><details><summary>Description</summary>
->>
->> Adversaries may “pass the hash” using stolen password hashes to move laterally within an environment, bypassing normal system access controls. Pass the hash (PtH) is a method of authenticating as a user without having access to the user's cleartext password. This method bypasses standard authentication steps that require a cleartext password, moving directly into the portion of the authentication that uses the password hash.
->> 
->> When performing PtH, valid password hashes for the account being used are captured using a [Credential Access](https://attack.mitre.org/tactics/TA0006) technique. 
+>> OAuth is one commonly implemented framework that issues tokens to users for access to systems. These frameworks are used collaboratively to verify th
+
+<details><summary>T1070.001 – Indicator Removal on Host: Clear Windows Event Logs</summary>
+
+<br>
+
+1. **RPC/DCOM (TCP/135) connections to hosts commonly used for remote admin tasks (may precede log clearing)**
+
+```spl
+index=bro sourcetype=corelight_conn
+| where id.resp_p=135 AND proto="tcp"
+| stats count by id.orig_h, id.resp_h
+```
+
+2. **SMB sessions with administrative shares (`ADMIN$`) accessed repeatedly**
+
+```spl
+index=bro sourcetype=corelight_smb
+| where path="ADMIN$"
+| stats count by id.orig_h, id.resp_h
+```
+
+3. **Kerberos TGS-REQs for service tickets to `cifs/` or `host/` services (remote administration)**
+
+```spl
+index=bro sourcetype=corelight_kerberos
+| where request_type="TGS_REQ" AND service IN ("cifs", "host")
+| stats count by id.orig_h, client, service
+```
+
+4. **NTLM authentications to administrative shares or services**
+
+```spl
+index=bro sourcetype=corelight_ntlm
+| stats count by id.orig_h, id.resp_h, username
+| where username IN ("Administrator", "admin", "root")
+```
+
+5. **HTTP POST requests to web admin panels (possible remote management)**
+
+```spl
+index=bro sourcetype=corelight_http method=POST
+| regex uri=".*(admin|manage|eventlog|logs).*"
+| stats count by id.orig_h, uri
+```
+
+6. **Repeated short RPC sessions indicative of remote commands (could correlate with log clearing commands)**
+
+```spl
+index=bro sourcetype=corelight_conn
+| where id.resp_p=135 AND duration < 3
+| stats count by id.orig_h, id.resp_h
+```
+
+7. **SMB file write activity targeting event log files (rare but possible)**
+
+```spl
+index=bro sourcetype=corelight_smb_files
+| search filename IN ("*.evt", "*.evtx")
+| stats count by id.orig_h, filename
+```
+
+8. **DNS queries for internal admin hosts or domain controllers (preparatory reconnaissance)**
+
+```spl
+index=bro sourcetype=corelight_dns
+| where query IN ("dc01.domain.local", "admin.domain.local", "fileserver.domain.local")
+| stats count by id.orig_h, query
+```
+</details>
+
+<details><summary>T1564 – Hide Artifacts</summary>
+
+<br>
+
+1. **Steganography-like behavior: file downloads with media types but suspicious sizes**
+
+```spl
+index=bro sourcetype=corelight_http
+| where uri IN ("*.jpg", "*.png", "*.gif", "*.bmp", "*.mp3", "*.mp4")
+| stats avg(resp_body_len) as avg_size, count by uri
+| where avg_size > 5000000  // unusually large for media
+```
+
+2. **High-entropy file uploads or downloads (indicates possible data hiding/encryption)**
+
+```spl
+index=bro sourcetype=corelight_files
+| where entropy > 7.5
+| stats count by fuid, source, mime_type, filename
+```
+
+3. **HTTP requests to static images with parameters (suspicious use of cover files)**
+
+```spl
+index=bro sourcetype=corelight_http
+| regex uri=".*\.(jpg|png|bmp)\?.*"
+| stats count by id.orig_h, uri
+```
+
+4. **SMB file writes of hidden or suspicious filenames (e.g., starting with `.` or reserved names)**
+
+```spl
+index=bro sourcetype=corelight_smb_files
+| regex filename="^\..*|.*com\d{3}\.sys|.*ntuser.*"
+| stats count by id.orig_h, id.resp_h, filename
+```
+
+5. **Access to files with alternate data streams (Windows-specific artifact hiding)**
+
+```spl
+index=bro sourcetype=corelight_smb_files
+| search filename="*:*"
+| stats count by id.orig_h, id.resp_h, filename
+```
+
+6. **Files transferred to hidden directories (`$Recycle.Bin`, `System Volume Information`, etc.)**
+
+```spl
+index=bro sourcetype=corelight_smb_files
+| regex path=".*(\\\$Recycle\.Bin\\|\\System Volume Information\\|\\\.shadow\\).*"
+| stats count by id.orig_h, path
+```
+
+7. **DNS tunneling for covert communication (data hiding via DNS)**
+
+```spl
+index=bro sourcetype=corelight_dns
+| where strlen(query) > 50 AND query matches "[a-zA-Z0-9]{20,}"
+| stats count by id.orig_h, query
+```
+
+8. **TLS connections with uncommon JA3/JA3S hashes (used to hide identity or toolset)**
+
+```spl
+index=bro sourcetype=corelight_ssl
+| stats count by ja3, ja3s
+| where count < 5
+```
+</details>
