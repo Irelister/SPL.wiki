@@ -45,7 +45,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 ><details><summary>SPL</summary>
 >
 >```spl
-
+>
 >```
 ></details>
 
