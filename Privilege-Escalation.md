@@ -49,7 +49,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >```
 ></details>
 
-><details><summary>T1548.002 - Abuse Elevation Control Mechanism: Bypass User Account Control</summary>
+><details><summary><strong>T1548.002 - Abuse Elevation Control Mechanism: Bypass User Account Control</strong></summary>
 >
 ><br>
 >
@@ -95,7 +95,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1548.004 - Abuse Elevation Control Mechanism: Elevated Execution with Prompt</summary>
+><details><summary><strong>T1548.004 - Abuse Elevation Control Mechanism: Elevated Execution with Prompt</strong></summary>
 >
 ><br>
 >
@@ -127,7 +127,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1548.001 - Abuse Elevation Control Mechanism: Setuid and Setgid</summary>
+><details><summary><strong>T1548.001 - Abuse Elevation Control Mechanism: Setuid and Setgid</strong></summary>
 >
 ><br>
 >
@@ -162,7 +162,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1548.003 - Abuse Elevation Control Mechanism: Sudo and Sudo Caching</summary>
+><details><summary><strong>T1548.003 - Abuse Elevation Control Mechanism: Sudo and Sudo Caching</strong></summary>
 >
 ><br>
 >
@@ -200,7 +200,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1548.006 - Abuse Elevation Control Mechanism: TCC Manipulation</summary>
+><details><summary><strong>T1548.006 - Abuse Elevation Control Mechanism: TCC Manipulation</strong></summary>
 >
 ><br>
 >
@@ -234,7 +234,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1548.005 - Abuse Elevation Control Mechanism: Temporary Elevated Cloud Access</summary>
+><details><summary><strong>T1548.005 - Abuse Elevation Control Mechanism: Temporary Elevated Cloud Access</strong></summary>
 >
 ><br>
 >
@@ -312,11 +312,11 @@ These techniques often overlap with Persistence techniques, as OS features that 
 ><details><summary>SPL</summary>
 >
 >```spl
-
+>
 >```
 ></details>
 
-><details><summary>T1134.002 - Access Token Manipulation: Create Process with Token</summary>
+><details><summary><strong>T1134.002 - Access Token Manipulation: Create Process with Token</strong></summary>
 >
 ><br>
 >
@@ -352,7 +352,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1134.003 - Access Token Manipulation: Make and Impersonate Token</summary>
+><details><summary><strong>T1134.003 - Access Token Manipulation: Make and Impersonate Token</strong></summary>
 >
 ><br>
 >
@@ -386,7 +386,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1134.004 - Access Token Manipulation: Parent PID Spoofing</summary>
+><details><summary><strong>T1134.004 - Access Token Manipulation: Parent PID Spoofing</strong></summary>
 >
 ><br>
 >
@@ -421,7 +421,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1134.005 - Access Token Manipulation: SID-History Injection</summary>
+><details><summary><strong>T1134.005 - Access Token Manipulation: SID-History Injection</strong></summary>
 >
 ><br>
 >
@@ -454,7 +454,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1134.001 - Access Token Manipulation: Token Impersonation/Theft</summary>
+><details><summary><strong>T1134.001 - Access Token Manipulation: Token Impersonation/Theft</strong></summary>
 >
 ><br>
 >
@@ -523,11 +523,11 @@ These techniques often overlap with Persistence techniques, as OS features that 
 ><details><summary>SPL</summary>
 >
 >```spl
-
+>
 >```
 ></details>
 
-><details><summary>T1098.001 - Account Manipulation: Additional Cloud Credentials</summary>
+><details><summary><strong>T1098.001 - Account Manipulation: Additional Cloud Credentials</strong></summary>
 >
 ><br>
 >
@@ -569,7 +569,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1098.003 - Account Manipulation: Additional Cloud Roles</summary>
+><details><summary><strong>T1098.003 - Account Manipulation: Additional Cloud Roles</strong></summary>
 >
 ><br>
 >
@@ -603,7 +603,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1098.006 - Account Manipulation: Additional Container Cluster Roles</summary>
+><details><summary><strong>T1098.006 - Account Manipulation: Additional Container Cluster Roles</strong></summary>
 >
 ><br>
 >
@@ -634,7 +634,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1098.002 - Account Manipulation: Additional Email Delegate Permissions</summary>
+><details><summary><strong>T1098.002 - Account Manipulation: Additional Email Delegate Permissions</strong></summary>
 >
 ><br>
 >
@@ -673,7 +673,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1098.007 - Account Manipulation: Additional Local or Domain Groups</summary>
+><details><summary><strong>T1098.007 - Account Manipulation: Additional Local or Domain Groups</strong></summary>
 >
 ><br>
 >
@@ -706,7 +706,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1098.005 - Account Manipulation: Device Registration</summary>
+><details><summary><strong>T1098.005 - Account Manipulation: Device Registration</strong></summary>
 >
 ><br>
 >
@@ -741,7 +741,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1098.004 - Account Manipulation: SSH Authorized Keys</summary>
+><details><summary><strong>T1098.004 - Account Manipulation: SSH Authorized Keys</strong></summary>
 >
 ><br>
 >
@@ -821,11 +821,11 @@ These techniques often overlap with Persistence techniques, as OS features that 
 ><details><summary>SPL</summary>
 >
 >```spl
-
+>
 >```
 ></details>
 
-><details><summary>T1547.014 - Boot or Logon Autostart Execution: Active Setup</summary>
+><details><summary><strong>T1547.014 - Boot or Logon Autostart Execution: Active Setup</strong></summary>
 >
 ><br>
 >
@@ -861,7 +861,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1547.002 - Boot or Logon Autostart Execution: Authentication Package</summary>
+><details><summary><strong>T1547.002 - Boot or Logon Autostart Execution: Authentication Package</strong></summary>
 >
 ><br>
 >
@@ -892,7 +892,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1547.006 - Boot or Logon Autostart Execution: Kernel Modules and Extensions</summary>
+><details><summary><strong>T1547.006 - Boot or Logon Autostart Execution: Kernel Modules and Extensions</strong></summary>
 >
 ><br>
 >
@@ -935,7 +935,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1547.008 - Boot or Logon Autostart Execution: LSASS Driver</summary>
+><details><summary><strong>T1547.008 - Boot or Logon Autostart Execution: LSASS Driver</strong></summary>
 >
 ><br>
 >
@@ -969,7 +969,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1547.015 - Boot or Logon Autostart Execution: Login Items</summary>
+><details><summary><strong>T1547.015 - Boot or Logon Autostart Execution: Login Items</strong></summary>
 >
 ><br>
 >
@@ -1006,7 +1006,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1547.010 - Boot or Logon Autostart Execution: Port Monitors</summary>
+><details><summary><strong>T1547.010 - Boot or Logon Autostart Execution: Port Monitors</strong></summary>
 >
 ><br>
 >
@@ -1045,7 +1045,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1547.012 - Boot or Logon Autostart Execution: Print Processors</summary>
+><details><summary><strong>T1547.012 - Boot or Logon Autostart Execution: Print Processors</strong></summary>
 >
 ><br>
 >
@@ -1084,7 +1084,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1547.007 - Boot or Logon Autostart Execution: Re-opened Applications</summary>
+><details><summary><strong>T1547.007 - Boot or Logon Autostart Execution: Re-opened Applications</strong></summary>
 >
 ><br>
 >
@@ -1114,7 +1114,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1547.001 - Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder</summary>
+><details><summary><strong>T1547.001 - Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder</strong></summary>
 >
 ><br>
 >
@@ -1183,7 +1183,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1547.005 - Boot or Logon Autostart Execution: Security Support Provider</summary>
+><details><summary><strong>T1547.005 - Boot or Logon Autostart Execution: Security Support Provider</strong></summary>
 >
 ><br>
 >
@@ -1214,7 +1214,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1547.009 - Boot or Logon Autostart Execution: Shortcut Modification</summary>
+><details><summary><strong>T1547.009 - Boot or Logon Autostart Execution: Shortcut Modification</strong></summary>
 >
 ><br>
 >
@@ -1249,7 +1249,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1547.003 - Boot or Logon Autostart Execution: Time Providers</summary>
+><details><summary><strong>T1547.003 - Boot or Logon Autostart Execution: Time Providers</strong></summary>
 >
 ><br>
 >
@@ -1285,7 +1285,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1547.004 - Boot or Logon Autostart Execution: Winlogon Helper DLL</summary>
+><details><summary><strong>T1547.004 - Boot or Logon Autostart Execution: Winlogon Helper DLL</strong></summary>
 >
 ><br>
 >
@@ -1325,7 +1325,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1547.013 - Boot or Logon Autostart Execution: XDG Autostart Entries</summary>
+><details><summary><strong>T1547.013 - Boot or Logon Autostart Execution: XDG Autostart Entries</strong></summary>
 >
 ><br>
 >
@@ -1394,11 +1394,11 @@ These techniques often overlap with Persistence techniques, as OS features that 
 ><details><summary>SPL</summary>
 >
 >```spl
-
+>
 >```
 ></details>
 
-><details><summary>T1037.002 - Boot or Logon Initialization Scripts: Login Hook</summary>
+><details><summary><strong>T1037.002 - Boot or Logon Initialization Scripts: Login Hook</strong></summary>
 >
 ><br>
 >
@@ -1432,7 +1432,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1037.001 - Boot or Logon Initialization Scripts: Logon Script (Windows)</summary>
+><details><summary><strong>T1037.001 - Boot or Logon Initialization Scripts: Logon Script (Windows)</strong></summary>
 >
 ><br>
 >
@@ -1465,7 +1465,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1037.003 - Boot or Logon Initialization Scripts: Network Logon Script</summary>
+><details><summary><strong>T1037.003 - Boot or Logon Initialization Scripts: Network Logon Script</strong></summary>
 >
 ><br>
 >
@@ -1498,7 +1498,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1037.004 - Boot or Logon Initialization Scripts: RC Scripts</summary>
+><details><summary><strong>T1037.004 - Boot or Logon Initialization Scripts: RC Scripts</strong></summary>
 >
 ><br>
 >
@@ -1536,7 +1536,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1037.005 - Boot or Logon Initialization Scripts: Startup Items</summary>
+><details><summary><strong>T1037.005 - Boot or Logon Initialization Scripts: Startup Items</strong></summary>
 >
 ><br>
 >
@@ -1614,11 +1614,11 @@ These techniques often overlap with Persistence techniques, as OS features that 
 ><details><summary>SPL</summary>
 >
 >```spl
-
+>
 >```
 ></details>
 
-><details><summary>T1543.005 - Create or Modify System Process: Container Service</summary>
+><details><summary><strong>T1543.005 - Create or Modify System Process: Container Service</strong></summary>
 >
 ><br>
 >
@@ -1652,7 +1652,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1543.001 - Create or Modify System Process: Launch Agent</summary>
+><details><summary><strong>T1543.001 - Create or Modify System Process: Launch Agent</strong></summary>
 >
 ><br>
 >
@@ -1689,7 +1689,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1543.004 - Create or Modify System Process: Launch Daemon</summary>
+><details><summary><strong>T1543.004 - Create or Modify System Process: Launch Daemon</strong></summary>
 >
 ><br>
 >
@@ -1728,7 +1728,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1543.002 - Create or Modify System Process: Systemd Service</summary>
+><details><summary><strong>T1543.002 - Create or Modify System Process: Systemd Service</strong></summary>
 >
 ><br>
 >
@@ -1778,7 +1778,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1543.003 - Create or Modify System Process: Windows Service</summary>
+><details><summary><strong>T1543.003 - Create or Modify System Process: Windows Service</strong></summary>
 >
 ><br>
 >
@@ -1869,11 +1869,11 @@ These techniques often overlap with Persistence techniques, as OS features that 
 ><details><summary>SPL</summary>
 >
 >```spl
-
+>
 >```
 ></details>
 
-><details><summary>T1484.001 - Domain or Tenant Policy Modification: Group Policy Modification</summary>
+><details><summary><strong>T1484.001 - Domain or Tenant Policy Modification: Group Policy Modification</strong></summary>
 >
 ><br>
 >
@@ -1918,7 +1918,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1484.002 - Domain or Tenant Policy Modification: Trust Modification</summary>
+><details><summary><strong>T1484.002 - Domain or Tenant Policy Modification: Trust Modification</strong></summary>
 >
 ><br>
 >
@@ -1990,7 +1990,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 ><details><summary>SPL</summary>
 >
 >```spl
-
+>
 >```
 ></details>
 
@@ -2038,11 +2038,11 @@ These techniques often overlap with Persistence techniques, as OS features that 
 ><details><summary>SPL</summary>
 >
 >```spl
-
+>
 >```
 ></details>
 
-><details><summary>T1546.008 - Event Triggered Execution: Accessibility Features</summary>
+><details><summary><strong>T1546.008 - Event Triggered Execution: Accessibility Features</strong></summary>
 >
 ><br>
 >
@@ -2087,7 +2087,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.009 - Event Triggered Execution: AppCert DLLs</summary>
+><details><summary><strong>T1546.009 - Event Triggered Execution: AppCert DLLs</strong></summary>
 >
 ><br>
 >
@@ -2124,7 +2124,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.010 - Event Triggered Execution: AppInit DLLs</summary>
+><details><summary><strong>T1546.010 - Event Triggered Execution: AppInit DLLs</strong></summary>
 >
 ><br>
 >
@@ -2163,7 +2163,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.011 - Event Triggered Execution: Application Shimming</summary>
+><details><summary><strong>T1546.011 - Event Triggered Execution: Application Shimming</strong></summary>
 >
 ><br>
 >
@@ -2218,7 +2218,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.001 - Event Triggered Execution: Change Default File Association</summary>
+><details><summary><strong>T1546.001 - Event Triggered Execution: Change Default File Association</strong></summary>
 >
 ><br>
 >
@@ -2259,7 +2259,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.015 - Event Triggered Execution: Component Object Model Hijacking</summary>
+><details><summary><strong>T1546.015 - Event Triggered Execution: Component Object Model Hijacking</strong></summary>
 >
 ><br>
 >
@@ -2293,7 +2293,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.014 - Event Triggered Execution: Emond</summary>
+><details><summary><strong>T1546.014 - Event Triggered Execution: Emond</strong></summary>
 >
 ><br>
 >
@@ -2327,7 +2327,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.012 - Event Triggered Execution: Image File Execution Options Injection</summary>
+><details><summary><strong>T1546.012 - Event Triggered Execution: Image File Execution Options Injection</strong></summary>
 >
 ><br>
 >
@@ -2368,7 +2368,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.016 - Event Triggered Execution: Installer Packages</summary>
+><details><summary><strong>T1546.016 - Event Triggered Execution: Installer Packages</strong></summary>
 >
 ><br>
 >
@@ -2403,7 +2403,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.006 - Event Triggered Execution: LC_LOAD_DYLIB Addition</summary>
+><details><summary><strong>T1546.006 - Event Triggered Execution: LC_LOAD_DYLIB Addition</strong></summary>
 >
 ><br>
 >
@@ -2436,7 +2436,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.007 - Event Triggered Execution: Netsh Helper DLL</summary>
+><details><summary><strong>T1546.007 - Event Triggered Execution: Netsh Helper DLL</strong></summary>
 >
 ><br>
 >
@@ -2468,7 +2468,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.013 - Event Triggered Execution: PowerShell Profile</summary>
+><details><summary><strong>T1546.013 - Event Triggered Execution: PowerShell Profile</strong></summary>
 >
 ><br>
 >
@@ -2511,7 +2511,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.002 - Event Triggered Execution: Screensaver</summary>
+><details><summary><strong>T1546.002 - Event Triggered Execution: Screensaver</strong></summary>
 >
 ><br>
 >
@@ -2553,7 +2553,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.005 - Event Triggered Execution: Trap</summary>
+><details><summary><strong>T1546.005 - Event Triggered Execution: Trap</strong></summary>
 >
 ><br>
 >
@@ -2585,7 +2585,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.017 - Event Triggered Execution: Udev Rules</summary>
+><details><summary><strong>T1546.017 - Event Triggered Execution: Udev Rules</strong></summary>
 >
 ><br>
 >
@@ -2615,7 +2615,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.004 - Event Triggered Execution: Unix Shell Configuration Modification</summary>
+><details><summary><strong>T1546.004 - Event Triggered Execution: Unix Shell Configuration Modification</strong></summary>
 >
 ><br>
 >
@@ -2653,7 +2653,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1546.003 - Event Triggered Execution: Windows Management Instrumentation Event Subscription</summary>
+><details><summary><strong>T1546.003 - Event Triggered Execution: Windows Management Instrumentation Event Subscription</strong></summary>
 >
 ><br>
 >
@@ -2720,7 +2720,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 ><details><summary>SPL</summary>
 >
 >```spl
-
+>
 >```
 ></details>
 
@@ -2766,11 +2766,11 @@ These techniques often overlap with Persistence techniques, as OS features that 
 ><details><summary>SPL</summary>
 >
 >```spl
-
+>
 >```
 ></details>
 
-><details><summary>T1574.014 - Hijack Execution Flow: AppDomainManager</summary>
+><details><summary><strong>T1574.014 - Hijack Execution Flow: AppDomainManager</strong></summary>
 >
 ><br>
 >
@@ -2801,7 +2801,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1574.012 - Hijack Execution Flow: COR_PROFILER</summary>
+><details><summary><strong>T1574.012 - Hijack Execution Flow: COR_PROFILER</strong></summary>
 >
 ><br>
 >
@@ -2835,7 +2835,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1574.001 - Hijack Execution Flow: DLL</summary>
+><details><summary><strong>T1574.001 - Hijack Execution Flow: DLL</strong></summary>
 >
 ><br>
 >
@@ -2892,7 +2892,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1574.004 - Hijack Execution Flow: Dylib Hijacking</summary>
+><details><summary><strong>T1574.004 - Hijack Execution Flow: Dylib Hijacking</strong></summary>
 >
 ><br>
 >
@@ -2925,7 +2925,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1574.006 - Hijack Execution Flow: Dynamic Linker Hijacking</summary>
+><details><summary><strong>T1574.006 - Hijack Execution Flow: Dynamic Linker Hijacking</strong></summary>
 >
 ><br>
 >
@@ -2962,7 +2962,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1574.005 - Hijack Execution Flow: Executable Installer File Permissions Weakness</summary>
+><details><summary><strong>T1574.005 - Hijack Execution Flow: Executable Installer File Permissions Weakness</strong></summary>
 >
 ><br>
 >
@@ -2999,7 +2999,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1574.013 - Hijack Execution Flow: KernelCallbackTable</summary>
+><details><summary><strong>T1574.013 - Hijack Execution Flow: KernelCallbackTable</strong></summary>
 >
 ><br>
 >
@@ -3034,7 +3034,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1574.007 - Hijack Execution Flow: Path Interception by PATH Environment Variable</summary>
+><details><summary><strong>T1574.007 - Hijack Execution Flow: Path Interception by PATH Environment Variable</strong></summary>
 >
 ><br>
 >
@@ -3071,7 +3071,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1574.008 - Hijack Execution Flow: Path Interception by Search Order Hijacking</summary>
+><details><summary><strong>T1574.008 - Hijack Execution Flow: Path Interception by Search Order Hijacking</strong></summary>
 >
 ><br>
 >
@@ -3108,7 +3108,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1574.009 - Hijack Execution Flow: Path Interception by Unquoted Path</summary>
+><details><summary><strong>T1574.009 - Hijack Execution Flow: Path Interception by Unquoted Path</strong></summary>
 >
 ><br>
 >
@@ -3143,7 +3143,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1574.010 - Hijack Execution Flow: Services File Permissions Weakness</summary>
+><details><summary><strong>T1574.010 - Hijack Execution Flow: Services File Permissions Weakness</strong></summary>
 >
 ><br>
 >
@@ -3177,7 +3177,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1574.011 - Hijack Execution Flow: Services Registry Permissions Weakness</summary>
+><details><summary><strong>T1574.011 - Hijack Execution Flow: Services Registry Permissions Weakness</strong></summary>
 >
 ><br>
 >
@@ -3261,11 +3261,11 @@ These techniques often overlap with Persistence techniques, as OS features that 
 ><details><summary>SPL</summary>
 >
 >```spl
-
+>
 >```
 ></details>
 
-><details><summary>T1055.004 - Process Injection: Asynchronous Procedure Call</summary>
+><details><summary><strong>T1055.004 - Process Injection: Asynchronous Procedure Call</strong></summary>
 >
 ><br>
 >
@@ -3302,7 +3302,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1055.001 - Process Injection: Dynamic-link Library Injection</summary>
+><details><summary><strong>T1055.001 - Process Injection: Dynamic-link Library Injection</strong></summary>
 >
 ><br>
 >
@@ -3345,7 +3345,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1055.011 - Process Injection: Extra Window Memory Injection</summary>
+><details><summary><strong>T1055.011 - Process Injection: Extra Window Memory Injection</strong></summary>
 >
 ><br>
 >
@@ -3380,7 +3380,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1055.015 - Process Injection: ListPlanting</summary>
+><details><summary><strong>T1055.015 - Process Injection: ListPlanting</strong></summary>
 >
 ><br>
 >
@@ -3420,7 +3420,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1055.002 - Process Injection: Portable Executable Injection</summary>
+><details><summary><strong>T1055.002 - Process Injection: Portable Executable Injection</strong></summary>
 >
 ><br>
 >
@@ -3455,7 +3455,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1055.009 - Process Injection: Proc Memory</summary>
+><details><summary><strong>T1055.009 - Process Injection: Proc Memory</strong></summary>
 >
 ><br>
 >
@@ -3490,7 +3490,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1055.013 - Process Injection: Process Doppelgänging</summary>
+><details><summary><strong>T1055.013 - Process Injection: Process Doppelgänging</strong></summary>
 >
 ><br>
 >
@@ -3537,7 +3537,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1055.012 - Process Injection: Process Hollowing</summary>
+><details><summary><strong>T1055.012 - Process Injection: Process Hollowing</strong></summary>
 >
 ><br>
 >
@@ -3575,7 +3575,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1055.008 - Process Injection: Ptrace System Calls</summary>
+><details><summary><strong>T1055.008 - Process Injection: Ptrace System Calls</strong></summary>
 >
 ><br>
 >
@@ -3612,7 +3612,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1055.003 - Process Injection: Thread Execution Hijacking</summary>
+><details><summary><strong>T1055.003 - Process Injection: Thread Execution Hijacking</strong></summary>
 >
 ><br>
 >
@@ -3649,7 +3649,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1055.005 - Process Injection: Thread Local Storage</summary>
+><details><summary><strong>T1055.005 - Process Injection: Thread Local Storage</strong></summary>
 >
 ><br>
 >
@@ -3684,7 +3684,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1055.014 - Process Injection: VDSO Hijacking</summary>
+><details><summary><strong>T1055.014 - Process Injection: VDSO Hijacking</strong></summary>
 >
 ><br>
 >
@@ -3751,11 +3751,11 @@ These techniques often overlap with Persistence techniques, as OS features that 
 ><details><summary>SPL</summary>
 >
 >```spl
-
+>
 >```
 ></details>
 
-><details><summary>T1053.002 - Scheduled Task/Job: At</summary>
+><details><summary><strong>T1053.002 - Scheduled Task/Job: At</strong></summary>
 >
 ><br>
 >
@@ -3811,7 +3811,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1053.007 - Scheduled Task/Job: Container Orchestration Job</summary>
+><details><summary><strong>T1053.007 - Scheduled Task/Job: Container Orchestration Job</strong></summary>
 >
 ><br>
 >
@@ -3842,7 +3842,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1053.003 - Scheduled Task/Job: Cron</summary>
+><details><summary><strong>T1053.003 - Scheduled Task/Job: Cron</strong></summary>
 >
 ><br>
 >
@@ -3876,7 +3876,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1053.005 - Scheduled Task/Job: Scheduled Task</summary>
+><details><summary><strong>T1053.005 - Scheduled Task/Job: Scheduled Task</strong></summary>
 >
 ><br>
 >
@@ -3926,7 +3926,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1053.006 - Scheduled Task/Job: Systemd Timers</summary>
+><details><summary><strong>T1053.006 - Scheduled Task/Job: Systemd Timers</strong></summary>
 >
 ><br>
 >
@@ -3996,11 +3996,11 @@ These techniques often overlap with Persistence techniques, as OS features that 
 ><details><summary>SPL</summary>
 >
 >```spl
-
+>
 >```
 ></details>
 
-><details><summary>T1078.004 - Valid Accounts: Cloud Accounts</summary>
+><details><summary><strong>T1078.004 - Valid Accounts: Cloud Accounts</strong></summary>
 >
 ><br>
 >
@@ -4035,7 +4035,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1078.001 - Valid Accounts: Default Accounts</summary>
+><details><summary><strong>T1078.001 - Valid Accounts: Default Accounts</strong></summary>
 >
 ><br>
 >
@@ -4067,7 +4067,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1078.002 - Valid Accounts: Domain Accounts</summary>
+><details><summary><strong>T1078.002 - Valid Accounts: Domain Accounts</strong></summary>
 >
 ><br>
 >
@@ -4102,7 +4102,7 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
-><details><summary>T1078.003 - Valid Accounts: Local Accounts</summary>
+><details><summary><strong>T1078.003 - Valid Accounts: Local Accounts</strong></summary>
 >
 ><br>
 >
