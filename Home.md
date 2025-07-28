@@ -2,7 +2,8 @@
 
 <br>
 
-Navigate the MITRE Tactics to find a link to SPL for any (sub)-Technique.
+Follow a MITRE Tactic link to view its full set of techniques.<br>
+Expand any technique to view SPL, descriptions, an approach to detection, and required data sources.
 
 [Reconnaissance](https://github.com/Irelister/SPL/wiki/Reconnaissance)<br>
 [Resource Development](https://github.com/Irelister/SPL/wiki/Resource-Development)<br>
