@@ -82,7 +82,7 @@ Resource Development consists of techniques that involve adversaries creating, p
 ><details><summary><strong>T1583.005 - Acquire Infrastructure: Botnet</strong></summary>
 >
 >[T1583.005 MITRE Page](https://attack.mitre.org/techniques/T1583/005)
-
+>
 ><br>
 >
 >><details><summary>Description</summary>
