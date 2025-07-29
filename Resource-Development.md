@@ -2,10 +2,11 @@ The adversary is trying to establish resources they can use to support operation
 
 Resource Development consists of techniques that involve adversaries creating, purchasing, or compromising/stealing resources that can be used to support targeting. Such resources include infrastructure, accounts, or capabilities. These resources can be leveraged by the adversary to aid in other phases of the adversary lifecycle, such as using purchased domains to support Command and Control, email accounts for phishing as a part of Initial Access, or stealing code signing certificates to help with Defense Evasion.
 
+[Resource Development MITRE Page](https://attack.mitre.org/tactics/TA0042)
 
 <details><summary>T1650 - Acquire Access</summary>
 
----
+[T1650 MITRE Page](https://attack.mitre.org/techniques/T1650)
 
 ><details><summary>Description</summary>
 >
@@ -38,11 +39,13 @@ Resource Development consists of techniques that involve adversaries creating, p
 >```
 ></details>
 
+---
+
 </details>
 
 <details><summary>T1583 - Acquire Infrastructure</summary>
 
----
+[T1583 MITRE Page](https://attack.mitre.org/techniques/T1583)
 
 ><details><summary>Description</summary>
 >
@@ -78,6 +81,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 
 ><details><summary><strong>T1583.005 - Acquire Infrastructure: Botnet</strong></summary>
 >
+>[T1583.005 MITRE Page](https://attack.mitre.org/techniques/T1583/005)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -109,6 +114,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1583.002 - Acquire Infrastructure: DNS Server</strong></summary>
 >
+>[T1583.002 MITRE Page](https://attack.mitre.org/techniques/T1583/002)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -137,6 +144,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1583.001 - Acquire Infrastructure: Domains</strong></summary>
 >
+>[T1583.001 MITRE Page](https://attack.mitre.org/techniques/T1583/001)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -178,6 +187,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1583.008 - Acquire Infrastructure: Malvertising</strong></summary>
 >
+>[T1583.008 MITRE Page](https://attack.mitre.org/techniques/T1583/008)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -211,6 +222,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1583.004 - Acquire Infrastructure: Server</strong></summary>
 >
+>[T1583.004 MITRE Page](https://attack.mitre.org/techniques/T1583/004)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -243,6 +256,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1583.007 - Acquire Infrastructure: Serverless</strong></summary>
 >
+>[T1583.007 MITRE Page](https://attack.mitre.org/techniques/T1583/007)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -272,6 +287,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1583.003 - Acquire Infrastructure: Virtual Private Server</strong></summary>
 >
+>[T1583.003 MITRE Page](https://attack.mitre.org/techniques/T1583/003)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -304,6 +321,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1583.006 - Acquire Infrastructure: Web Services</strong></summary>
 >
+>[T1583.006 MITRE Page](https://attack.mitre.org/techniques/T1583/006)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -331,11 +350,13 @@ Resource Development consists of techniques that involve adversaries creating, p
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1586 - Compromise Accounts</summary>
 
----
+[T1586 MITRE Page](https://attack.mitre.org/techniques/T1586)
 
 ><details><summary>Description</summary>
 >
@@ -370,6 +391,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 
 ><details><summary><strong>T1586.003 - Compromise Accounts: Cloud Accounts</strong></summary>
 >
+>[T1586.003 MITRE Page](https://attack.mitre.org/techniques/T1586/003)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -398,6 +421,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1586.002 - Compromise Accounts: Email Accounts</strong></summary>
 >
+>[T1586.002 MITRE Page](https://attack.mitre.org/techniques/T1586/002)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -428,6 +453,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1586.001 - Compromise Accounts: Social Media Accounts</strong></summary>
 >
+>[T1586.001 MITRE Page](https://attack.mitre.org/techniques/T1586/001)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -462,11 +489,13 @@ Resource Development consists of techniques that involve adversaries creating, p
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1584 - Compromise Infrastructure</summary>
 
----
+[T1584 MITRE Page](https://attack.mitre.org/techniques/T1584)
 
 ><details><summary>Description</summary>
 >
@@ -504,6 +533,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 
 ><details><summary><strong>T1584.005 - Compromise Infrastructure: Botnet</strong></summary>
 >
+>[T1584.005 MITRE Page](https://attack.mitre.org/techniques/T1584/005)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -530,6 +561,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1584.002 - Compromise Infrastructure: DNS Server</strong></summary>
 >
+>[T1584.002 MITRE Page](https://attack.mitre.org/techniques/T1584/002)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -562,6 +595,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1584.001 - Compromise Infrastructure: Domains</strong></summary>
 >
+>[T1584.001 MITRE Page](https://attack.mitre.org/techniques/T1584/001)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -597,6 +632,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1584.008 - Compromise Infrastructure: Network Devices</strong></summary>
 >
+>[T1584.008 MITRE Page](https://attack.mitre.org/techniques/T1584/008)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -630,6 +667,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1584.004 - Compromise Infrastructure: Server</strong></summary>
 >
+>[T1584.004 MITRE Page](https://attack.mitre.org/techniques/T1584/004)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -662,6 +701,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1584.007 - Compromise Infrastructure: Serverless</strong></summary>
 >
+>[T1584.007 MITRE Page](https://attack.mitre.org/techniques/T1584/007)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -691,6 +732,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1584.003 - Compromise Infrastructure: Virtual Private Server</strong></summary>
 >
+>[T1584.003 MITRE Page](https://attack.mitre.org/techniques/T1584/003)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -723,6 +766,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1584.006 - Compromise Infrastructure: Web Services</strong></summary>
 >
+>[T1584.006 MITRE Page](https://attack.mitre.org/techniques/T1584/006)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -750,11 +795,13 @@ Resource Development consists of techniques that involve adversaries creating, p
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1587 - Develop Capabilities</summary>
 
----
+[T1587 MITRE Page](https://attack.mitre.org/techniques/T1587)
 
 ><details><summary>Description</summary>
 >
@@ -788,6 +835,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 
 ><details><summary><strong>T1587.002 - Develop Capabilities: Code Signing Certificates</strong></summary>
 >
+>[T1587.002 MITRE Page](https://attack.mitre.org/techniques/T1587/002)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -819,6 +868,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1587.003 - Develop Capabilities: Digital Certificates</strong></summary>
 >
+>[T1587.003 MITRE Page](https://attack.mitre.org/techniques/T1587/003)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -852,6 +903,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1587.004 - Develop Capabilities: Exploits</strong></summary>
 >
+>[T1587.004 MITRE Page](https://attack.mitre.org/techniques/T1587/004)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -882,6 +935,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1587.001 - Develop Capabilities: Malware</strong></summary>
 >
+>[T1587.001 MITRE Page](https://attack.mitre.org/techniques/T1587/001)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -914,11 +969,13 @@ Resource Development consists of techniques that involve adversaries creating, p
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1585 - Establish Accounts</summary>
 
----
+[T1585 MITRE Page](https://attack.mitre.org/techniques/T1585)
 
 ><details><summary>Description</summary>
 >
@@ -951,6 +1008,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 
 ><details><summary><strong>T1585.003 - Establish Accounts: Cloud Accounts</strong></summary>
 >
+>[T1585.003 MITRE Page](https://attack.mitre.org/techniques/T1585/003)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -979,6 +1038,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1585.002 - Establish Accounts: Email Accounts</strong></summary>
 >
+>[T1585.002 MITRE Page](https://attack.mitre.org/techniques/T1585/002)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -1009,6 +1070,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1585.001 - Establish Accounts: Social Media Accounts</strong></summary>
 >
+>[T1585.001 MITRE Page](https://attack.mitre.org/techniques/T1585/001)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -1041,11 +1104,13 @@ Resource Development consists of techniques that involve adversaries creating, p
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1588 - Obtain Capabilities</summary>
 
----
+[T1588 MITRE Page](https://attack.mitre.org/techniques/T1588)
 
 ><details><summary>Description</summary>
 >
@@ -1082,6 +1147,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 
 ><details><summary><strong>T1588.007 - Obtain Capabilities: Artificial Intelligence</strong></summary>
 >
+>[T1588.007 MITRE Page](https://attack.mitre.org/techniques/T1588/007)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -1110,6 +1177,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1588.003 - Obtain Capabilities: Code Signing Certificates</strong></summary>
 >
+>[T1588.003 MITRE Page](https://attack.mitre.org/techniques/T1588/003)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -1141,6 +1210,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1588.004 - Obtain Capabilities: Digital Certificates</strong></summary>
 >
+>[T1588.004 MITRE Page](https://attack.mitre.org/techniques/T1588/004)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -1177,6 +1248,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1588.005 - Obtain Capabilities: Exploits</strong></summary>
 >
+>[T1588.005 MITRE Page](https://attack.mitre.org/techniques/T1588/005)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -1210,6 +1283,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1588.001 - Obtain Capabilities: Malware</strong></summary>
 >
+>[T1588.001 MITRE Page](https://attack.mitre.org/techniques/T1588/001)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -1242,6 +1317,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1588.002 - Obtain Capabilities: Tool</strong></summary>
 >
+>[T1588.002 MITRE Page](https://attack.mitre.org/techniques/T1588/002)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -1273,6 +1350,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1588.006 - Obtain Capabilities: Vulnerabilities</strong></summary>
 >
+>[T1588.006 MITRE Page](https://attack.mitre.org/techniques/T1588/006)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -1299,11 +1378,13 @@ Resource Development consists of techniques that involve adversaries creating, p
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1608 - Stage Capabilities</summary>
 
----
+[T1608 MITRE Page](https://attack.mitre.org/techniques/T1608)
 
 ><details><summary>Description</summary>
 >
@@ -1338,6 +1419,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 
 ><details><summary><strong>T1608.004 - Stage Capabilities: Drive-by Target</strong></summary>
 >
+>[T1608.004 MITRE Page](https://attack.mitre.org/techniques/T1608/004)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -1379,6 +1462,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1608.003 - Stage Capabilities: Install Digital Certificate</strong></summary>
 >
+>[T1608.003 MITRE Page](https://attack.mitre.org/techniques/T1608/003)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -1412,6 +1497,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1608.005 - Stage Capabilities: Link Target</strong></summary>
 >
+>[T1608.005 MITRE Page](https://attack.mitre.org/techniques/T1608/005)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -1449,6 +1536,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1608.006 - Stage Capabilities: SEO Poisoning</strong></summary>
 >
+>[T1608.006 MITRE Page](https://attack.mitre.org/techniques/T1608/006)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -1484,6 +1573,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1608.001 - Stage Capabilities: Upload Malware</strong></summary>
 >
+>[T1608.001 MITRE Page](https://attack.mitre.org/techniques/T1608/001)
+
 ><br>
 >
 >><details><summary>Description</summary>
@@ -1517,6 +1608,8 @@ Resource Development consists of techniques that involve adversaries creating, p
 >
 ><details><summary><strong>T1608.002 - Stage Capabilities: Upload Tool</strong></summary>
 >
+>[T1608.002 MITRE Page](https://attack.mitre.org/techniques/T1608/002)
+
 ><br>
 >
 >><details><summary>Description</summary>
