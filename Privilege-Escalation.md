@@ -9,11 +9,12 @@ Privilege Escalation consists of techniques that adversaries use to gain higher-
 
 These techniques often overlap with Persistence techniques, as OS features that let an adversary persist can execute in an elevated context.  
 
+[Privilege Escalation MITRE Page](https://attack.mitre.org/tactics/TA0004)
 
 <details><summary>T1548 - Abuse Elevation Control Mechanism</summary>
 
----
-
+>[T1548 MITRE Page](https://attack.mitre.org/techniques/T1548)
+>
 ><details><summary>Description</summary>
 >
 > Adversaries may circumvent mechanisms designed to control elevate privileges to gain higher-level permissions. Most modern systems contain native elevation control mechanisms that are intended to limit privileges that a user can perform on a machine. Authorization has to be granted to specific users in order to perform tasks that can be considered of higher risk.(Citation: TechNet How UAC Works)(Citation: sudo man page 2018) An adversary can perform several methods to take advantage of built-in control mechanisms in order to escalate privileges on a system.(Citation: OSX Keydnap malware)(Citation: Fortinet Fareit)
@@ -53,6 +54,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1548.002 MITRE Page](https://attack.mitre.org/techniques/T1548/002)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may bypass UAC mechanisms to elevate process privileges on system. Windows User Account Control (UAC) allows a program to elevate its privileges (tracked as integrity levels ranging from low to high) to perform a task under administrator-level permissions, possibly by prompting the user for confirmation. The impact to the user ranges from denying the operation under high enforcement to allowing the user to perform the action if they are in the local administrators group and click through the prompt or allowing them to enter an administrator password to complete the action.(Citation: TechNet How UAC Works)
@@ -99,6 +102,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1548.004 MITRE Page](https://attack.mitre.org/techniques/T1548/004)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may leverage the <code>AuthorizationExecuteWithPrivileges</code> API to escalate privileges by prompting the user for credentials.(Citation: AppleDocs AuthorizationExecuteWithPrivileges) The purpose of this API is to give application developers an easy way to perform operations with root privileges, such as for application installation or updating. This API does not validate that the program requesting root privileges comes from a reputable source or has been maliciously modified. 
@@ -131,6 +136,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1548.001 MITRE Page](https://attack.mitre.org/techniques/T1548/001)
+>>
 >><details><summary>Description</summary>
 >>
 >> An adversary may abuse configurations where an application has the setuid or setgid bits set in order to get code running in a different (and possibly more privileged) user’s context. On Linux or macOS, when the setuid or setgid bits are set for an application binary, the application will run with the privileges of the owning user or group respectively.(Citation: setuid man page) Normally an application is run in the current user’s context, regardless of which user or group owns the application. However, there are instances where programs need to be executed in an elevated context to function properly, but the user running them may not have the specific required privileges.
@@ -166,6 +173,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1548.003 MITRE Page](https://attack.mitre.org/techniques/T1548/003)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may perform sudo caching and/or use the sudoers file to elevate privileges. Adversaries may do this to execute commands as other users or spawn processes with higher privileges.
@@ -204,6 +213,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1548.006 MITRE Page](https://attack.mitre.org/techniques/T1548/006)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries can manipulate or abuse the Transparency, Consent, & Control (TCC) service or database to grant malicious executables elevated permissions. TCC is a Privacy & Security macOS control mechanism used to determine if the running process has permission to access the data or services protected by TCC, such as screen sharing, camera, microphone, or Full Disk Access (FDA).
@@ -238,6 +249,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1548.005 MITRE Page](https://attack.mitre.org/techniques/T1548/005)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may abuse permission configurations that allow them to gain temporarily elevated access to cloud resources. Many cloud environments allow administrators to grant user or service accounts permission to request just-in-time access to roles, impersonate other accounts, pass roles onto resources and services, or otherwise gain short-term access to a set of privileges that may be distinct from their own. 
@@ -271,12 +284,14 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1134 - Access Token Manipulation</summary>
 
----
-
+>[T1134 MITRE Page](https://attack.mitre.org/techniques/T1134)
+>
 ><details><summary>Description</summary>
 >
 > Adversaries may modify access tokens to operate under a different user or system security context to perform actions and bypass access controls. Windows uses access tokens to determine the ownership of a running process. A user can manipulate access tokens to make a running process appear as though it is the child of a different process or belongs to someone other than the user that started the process. When this occurs, the process also takes on the security context associated with the new token.
@@ -320,6 +335,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1134.002 MITRE Page](https://attack.mitre.org/techniques/T1134/002)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may create a new process with an existing token to escalate privileges and bypass access controls. Processes can be created with the token and resulting security context of another user using features such as <code>CreateProcessWithTokenW</code> and <code>runas</code>.(Citation: Microsoft RunAs)
@@ -356,6 +373,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1134.003 MITRE Page](https://attack.mitre.org/techniques/T1134/003)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may make new tokens and impersonate users to escalate privileges and bypass access controls. For example, if an adversary has a username and password but the user is not logged onto the system the adversary can then create a logon session for the user using the `LogonUser` function.(Citation: LogonUserW function) The function will return a copy of the new session's access token and the adversary can use `SetThreadToken` to assign the token to a thread.
@@ -390,6 +409,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1134.004 MITRE Page](https://attack.mitre.org/techniques/T1134/004)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may spoof the parent process identifier (PPID) of a new process to evade process-monitoring defenses or to elevate privileges. New processes are typically spawned directly from their parent, or calling, process unless explicitly specified. One way of explicitly assigning the PPID of a new process is via the <code>CreateProcess</code> API call, which supports a parameter that defines the PPID to use.(Citation: DidierStevens SelectMyParent Nov 2009) This functionality is used by Windows features such as User Account Control (UAC) to correctly set the PPID after a requested elevated process is spawned by SYSTEM (typically via <code>svchost.exe</code> or <code>consent.exe</code>) rather than the current user context.(Citation: Microsoft UAC Nov 2018)
@@ -425,6 +446,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1134.005 MITRE Page](https://attack.mitre.org/techniques/T1134/005)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may use SID-History Injection to escalate privileges and bypass access controls. The Windows security identifier (SID) is a unique value that identifies a user or group account. SIDs are used by Windows security in both security descriptors and access tokens. (Citation: Microsoft SID) An account can hold additional SIDs in the SID-History Active Directory attribute (Citation: Microsoft SID-History Attribute), allowing inter-operable account migration between domains (e.g., all values in SID-History are included in access tokens).
@@ -458,6 +481,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1134.001 MITRE Page](https://attack.mitre.org/techniques/T1134/001)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may duplicate then impersonate another user's existing token to escalate privileges and bypass access controls. For example, an adversary can duplicate an existing token using `DuplicateToken` or `DuplicateTokenEx`.(Citation: DuplicateToken function) The token can then be used with `ImpersonateLoggedOnUser` to allow the calling thread to impersonate a logged on user's security context, or with `SetThreadToken` to assign the impersonated token to a thread.
@@ -488,12 +513,14 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1098 - Account Manipulation</summary>
 
----
-
+>[T1098 MITRE Page](https://attack.mitre.org/techniques/T1098)
+>
 ><details><summary>Description</summary>
 >
 > Adversaries may manipulate accounts to maintain and/or elevate access to victim systems. Account manipulation may consist of any action that preserves or modifies adversary access to a compromised account, such as modifying credentials or permission groups.(Citation: FireEye SMOKEDHAM June 2021) These actions could also include account activity designed to subvert security policies, such as performing iterative password updates to bypass password duration policies and preserve the life of compromised credentials. 
@@ -531,6 +558,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1098.001 MITRE Page](https://attack.mitre.org/techniques/T1098/001)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may add adversary-controlled credentials to a cloud account to maintain persistent access to victim accounts and instances within the environment.
@@ -573,6 +602,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1098.003 MITRE Page](https://attack.mitre.org/techniques/T1098/003)
+>>
 >><details><summary>Description</summary>
 >>
 >> An adversary may add additional roles or permissions to an adversary-controlled cloud account to maintain persistent access to a tenant. For example, adversaries may update IAM policies in cloud-based environments or add a new global administrator in Office 365 environments.(Citation: AWS IAM Policies and Permissions)(Citation: Google Cloud IAM Policies)(Citation: Microsoft Support O365 Add Another Admin, October 2019)(Citation: Microsoft O365 Admin Roles) With sufficient permissions, a compromised account can gain almost unlimited access to data and settings (including the ability to reset the passwords of other admins).(Citation: Expel AWS Attacker)
@@ -607,6 +638,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1098.006 MITRE Page](https://attack.mitre.org/techniques/T1098/006)
+>>
 >><details><summary>Description</summary>
 >>
 >> An adversary may add additional roles or permissions to an adversary-controlled user or service account to maintain persistent access to a container orchestration system. For example, an adversary with sufficient permissions may create a RoleBinding or a ClusterRoleBinding to bind a Role or ClusterRole to a Kubernetes account.(Citation: Kubernetes RBAC)(Citation: Aquasec Kubernetes Attack 2023) Where attribute-based access control (ABAC) is in use, an adversary with sufficient permissions may modify a Kubernetes ABAC policy to give the target account additional permissions.(Citation: Kuberentes ABAC)
@@ -638,6 +671,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1098.002 MITRE Page](https://attack.mitre.org/techniques/T1098/002)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may grant additional permission levels to maintain persistent access to an adversary-controlled email account. 
@@ -677,6 +712,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1098.007 MITRE Page](https://attack.mitre.org/techniques/T1098/007)
+>>
 >><details><summary>Description</summary>
 >>
 >> An adversary may add additional local or domain groups to an adversary-controlled account to maintain persistent access to a system or domain.
@@ -710,6 +747,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1098.005 MITRE Page](https://attack.mitre.org/techniques/T1098/005)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may register a device to an adversary-controlled account. Devices may be registered in a multifactor authentication (MFA) system, which handles authentication to the network, or in a device management system, which handles device access and compliance.
@@ -745,6 +784,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1098.004 MITRE Page](https://attack.mitre.org/techniques/T1098/004)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may modify the SSH <code>authorized_keys</code> file to maintain persistence on a victim host. Linux distributions, macOS, and ESXi hypervisors commonly use key-based authentication to secure the authentication process of SSH sessions for remote management. The <code>authorized_keys</code> file in SSH specifies the SSH keys that can be used for logging into the user account for which the file is configured. This file is usually found in the user's home directory under <code>&lt;user-home&gt;/.ssh/authorized_keys</code> (or, on ESXi, `/etc/ssh/keys-<username>/authorized_keys`).(Citation: SSH Authorized Keys) Users may edit the system’s SSH config file to modify the directives `PubkeyAuthentication` and `RSAAuthentication` to the value `yes` to ensure public key and RSA authentication are enabled, as well as modify the directive `PermitRootLogin` to the value `yes` to enable root authentication via SSH.(Citation: Broadcom ESXi SSH) The SSH config file is usually located under <code>/etc/ssh/sshd_config</code>.
@@ -780,12 +821,14 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1547 - Boot or Logon Autostart Execution</summary>
 
----
-
+>[T1547 MITRE Page](https://attack.mitre.org/techniques/T1547)
+>
 ><details><summary>Description</summary>
 >
 > Adversaries may configure system settings to automatically execute a program during system boot or logon to maintain persistence or gain higher-level privileges on compromised systems. Operating systems may have mechanisms for automatically running a program on system boot or account logon.(Citation: Microsoft Run Key)(Citation: MSDN Authentication Packages)(Citation: Microsoft TimeProvider)(Citation: Cylance Reg Persistence Sept 2013)(Citation: Linux Kernel Programming) These mechanisms may include automatically executing programs that are placed in specially designated directories or are referenced by repositories that store configuration information, such as the Windows Registry. An adversary may achieve the same goal by modifying or extending features of the kernel.
@@ -829,6 +872,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1547.014 MITRE Page](https://attack.mitre.org/techniques/T1547/014)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may achieve persistence by adding a Registry key to the Active Setup of the local machine. Active Setup is a Windows mechanism that is used to execute programs when a user logs in. The value stored in the Registry key will be executed after a user logs into the computer.(Citation: Klein Active Setup 2010) These programs will be executed under the context of the user and will have the account's associated permissions level.
@@ -865,6 +910,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1547.002 MITRE Page](https://attack.mitre.org/techniques/T1547/002)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may abuse authentication packages to execute DLLs when the system boots. Windows authentication package DLLs are loaded by the Local Security Authority (LSA) process at system start. They provide support for multiple logon processes and multiple security protocols to the operating system.(Citation: MSDN Authentication Packages)
@@ -896,6 +943,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1547.006 MITRE Page](https://attack.mitre.org/techniques/T1547/006)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may modify the kernel to automatically execute programs on system boot. Loadable Kernel Modules (LKMs) are pieces of code that can be loaded and unloaded into the kernel upon demand. They extend the functionality of the kernel without the need to reboot the system. For example, one type of module is the device driver, which allows the kernel to access hardware connected to the system.(Citation: Linux Kernel Programming) 
@@ -939,6 +988,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1547.008 MITRE Page](https://attack.mitre.org/techniques/T1547/008)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may modify or add LSASS drivers to obtain persistence on compromised systems. The Windows security subsystem is a set of components that manage and enforce the security policy for a computer or domain. The Local Security Authority (LSA) is the main component responsible for local security policy and user authentication. The LSA includes multiple dynamic link libraries (DLLs) associated with various other security functions, all of which run in the context of the LSA Subsystem Service (LSASS) lsass.exe process.(Citation: Microsoft Security Subsystem)
@@ -973,6 +1024,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1547.015 MITRE Page](https://attack.mitre.org/techniques/T1547/015)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may add login items to execute upon user login to gain persistence or escalate privileges. Login items are applications, documents, folders, or server connections that are automatically launched when a user logs in.(Citation: Open Login Items Apple) Login items can be added via a shared file list or Service Management Framework.(Citation: Adding Login Items) Shared file list login items can be set using scripting languages such as [AppleScript](https://attack.mitre.org/techniques/T1059/002), whereas the Service Management Framework uses the API call <code>SMLoginItemSetEnabled</code>.
@@ -1010,6 +1063,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1547.010 MITRE Page](https://attack.mitre.org/techniques/T1547/010)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may use port monitors to run an adversary supplied DLL during system boot for persistence or privilege escalation. A port monitor can be set through the <code>AddMonitor</code> API call to set a DLL to be loaded at startup.(Citation: AddMonitor) This DLL can be located in <code>C:\Windows\System32</code> and will be loaded and run by the print spooler service, `spoolsv.exe`, under SYSTEM level permissions on boot.(Citation: Bloxham) 
@@ -1049,6 +1104,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1547.012 MITRE Page](https://attack.mitre.org/techniques/T1547/012)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may abuse print processors to run malicious DLLs during system boot for persistence and/or privilege escalation. Print processors are DLLs that are loaded by the print spooler service, `spoolsv.exe`, during boot.(Citation: Microsoft Intro Print Processors)
@@ -1088,6 +1145,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1547.007 MITRE Page](https://attack.mitre.org/techniques/T1547/007)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may modify plist files to automatically run an application when a user logs in. When a user logs out or restarts via the macOS Graphical User Interface (GUI), a prompt is provided to the user with a checkbox to "Reopen windows when logging back in".(Citation: Re-Open windows on Mac) When selected, all applications currently open are added to a property list file named <code>com.apple.loginwindow.[UUID].plist</code> within the <code>~/Library/Preferences/ByHost</code> directory.(Citation: Methods of Mac Malware Persistence)(Citation: Wardle Persistence Chapter) Applications listed in this file are automatically reopened upon the user’s next logon.
@@ -1118,6 +1177,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1547.001 MITRE Page](https://attack.mitre.org/techniques/T1547/001)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may achieve persistence by adding a program to a startup folder or referencing it with a Registry run key. Adding an entry to the "run keys" in the Registry or startup folder will cause the program referenced to be executed when a user logs in.(Citation: Microsoft Run Key) These programs will be executed under the context of the user and will have the account's associated permissions level.
@@ -1187,6 +1248,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1547.005 MITRE Page](https://attack.mitre.org/techniques/T1547/005)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may abuse security support providers (SSPs) to execute DLLs when the system boots. Windows SSP DLLs are loaded into the Local Security Authority (LSA) process at system start. Once loaded into the LSA, SSP DLLs have access to encrypted and plaintext passwords that are stored in Windows, such as any logged-on user's Domain password or smart card PINs.
@@ -1218,6 +1281,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1547.009 MITRE Page](https://attack.mitre.org/techniques/T1547/009)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may create or modify shortcuts that can execute a program during system boot or user login. Shortcuts or symbolic links are used to reference other files or programs that will be opened or executed when the shortcut is clicked or executed by a system startup process.
@@ -1253,6 +1318,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1547.003 MITRE Page](https://attack.mitre.org/techniques/T1547/003)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may abuse time providers to execute DLLs when the system boots. The Windows Time service (W32Time) enables time synchronization across and within domains.(Citation: Microsoft W32Time Feb 2018) W32Time time providers are responsible for retrieving time stamps from hardware/network resources and outputting these values to other network clients.(Citation: Microsoft TimeProvider)
@@ -1289,6 +1356,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1547.004 MITRE Page](https://attack.mitre.org/techniques/T1547/004)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may abuse features of Winlogon to execute DLLs and/or executables when a user logs in. Winlogon.exe is a Windows component responsible for actions at logon/logoff as well as the secure attention sequence (SAS) triggered by Ctrl-Alt-Delete. Registry entries in <code>HKLM\Software[\\Wow6432Node\\]\Microsoft\Windows NT\CurrentVersion\Winlogon\</code> and <code>HKCU\Software\Microsoft\Windows NT\CurrentVersion\Winlogon\</code> are used to manage additional helper programs and functionalities that support Winlogon.(Citation: Cylance Reg Persistence Sept 2013) 
@@ -1329,6 +1398,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1547.013 MITRE Page](https://attack.mitre.org/techniques/T1547/013)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may add or modify XDG Autostart Entries to execute malicious programs or commands when a user’s desktop environment is loaded at login. XDG Autostart entries are available for any XDG-compliant Linux system. XDG Autostart entries use Desktop Entry files (`.desktop`) to configure the user’s desktop environment upon user login. These configuration files determine what applications launch upon user login, define associated applications to open specific file types, and define applications used to open removable media.(Citation: Free Desktop Application Autostart Feb 2006)(Citation: Free Desktop Entry Keys)
@@ -1361,12 +1432,14 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1037 - Boot or Logon Initialization Scripts</summary>
 
----
-
+>[T1037 MITRE Page](https://attack.mitre.org/techniques/T1037)
+>
 ><details><summary>Description</summary>
 >
 > Adversaries may use scripts automatically executed at boot or logon initialization to establish persistence.(Citation: Mandiant APT29 Eye Spy Email Nov 22)(Citation: Anomali Rocke March 2019) Initialization scripts can be used to perform administrative functions, which may often execute other programs or send information to an internal logging server. These scripts can vary based on operating system and whether applied locally or remotely.  
@@ -1402,6 +1475,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1037.002 MITRE Page](https://attack.mitre.org/techniques/T1037/002)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may use a Login Hook to establish persistence executed upon user logon. A login hook is a plist file that points to a specific script to execute with root privileges upon user logon. The plist file is located in the <code>/Library/Preferences/com.apple.loginwindow.plist</code> file and can be modified using the <code>defaults</code> command-line utility. This behavior is the same for logout hooks where a script can be executed upon user logout. All hooks require administrator permissions to modify or create hooks.(Citation: Login Scripts Apple Dev)(Citation: LoginWindowScripts Apple Dev) 
@@ -1436,6 +1511,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1037.001 MITRE Page](https://attack.mitre.org/techniques/T1037/001)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may use Windows logon scripts automatically executed at logon initialization to establish persistence. Windows allows logon scripts to be run whenever a specific user or group of users log into a system.(Citation: TechNet Logon Scripts) This is done via adding a path to a script to the <code>HKCU\Environment\UserInitMprLogonScript</code> Registry key.(Citation: Hexacorn Logon Scripts)
@@ -1469,6 +1546,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1037.003 MITRE Page](https://attack.mitre.org/techniques/T1037/003)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may use network logon scripts automatically executed at logon initialization to establish persistence. Network logon scripts can be assigned using Active Directory or Group Policy Objects.(Citation: Petri Logon Script AD) These logon scripts run with the privileges of the user they are assigned to. Depending on the systems within the network, initializing one of these scripts could apply to more than one or potentially all systems.  
@@ -1502,6 +1581,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1037.004 MITRE Page](https://attack.mitre.org/techniques/T1037/004)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may establish persistence by modifying RC scripts, which are executed during a Unix-like system’s startup. These files allow system administrators to map and start custom services at startup for different run levels. RC scripts require root privileges to modify.
@@ -1540,6 +1621,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1037.005 MITRE Page](https://attack.mitre.org/techniques/T1037/005)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may use startup items automatically executed at boot initialization to establish persistence. Startup items execute during the final phase of the boot process and contain shell scripts or other executable files along with configuration information used by the system to determine the execution order for all startup items.(Citation: Startup Items)
@@ -1572,12 +1655,14 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1543 - Create or Modify System Process</summary>
 
----
-
+>[T1543 MITRE Page](https://attack.mitre.org/techniques/T1543)
+>
 ><details><summary>Description</summary>
 >
 > Adversaries may create or modify system-level processes to repeatedly execute malicious payloads as part of persistence. When operating systems boot up, they can start processes that perform background system functions. On Windows and Linux, these system processes are referred to as services.(Citation: TechNet Services) On macOS, launchd processes known as [Launch Daemon](https://attack.mitre.org/techniques/T1543/004) and [Launch Agent](https://attack.mitre.org/techniques/T1543/001) are run to finish system initialization and load user specific parameters.(Citation: AppleDocs Launch Agent Daemons) 
@@ -1622,6 +1707,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1543.005 MITRE Page](https://attack.mitre.org/techniques/T1543/005)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may create or modify container or container cluster management tools that run as daemons, agents, or services on individual hosts. These include software for creating and managing individual containers, such as Docker and Podman, as well as container cluster node-level agents such as kubelet. By modifying these services, an adversary may be able to achieve persistence or escalate their privileges on a host.
@@ -1656,6 +1743,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1543.001 MITRE Page](https://attack.mitre.org/techniques/T1543/001)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may create or modify launch agents to repeatedly execute malicious payloads as part of persistence. When a user logs in, a per-user launchd process is started which loads the parameters for each launch-on-demand user agent from the property list (.plist) file found in <code>/System/Library/LaunchAgents</code>, <code>/Library/LaunchAgents</code>, and <code>~/Library/LaunchAgents</code>.(Citation: AppleDocs Launch Agent Daemons)(Citation: OSX Keydnap malware) (Citation: Antiquated Mac Malware) Property list files use the <code>Label</code>, <code>ProgramArguments </code>, and <code>RunAtLoad</code> keys to identify the Launch Agent's name, executable location, and execution time.(Citation: OSX.Dok Malware) Launch Agents are often installed to perform updates to programs, launch user specified programs at login, or to conduct other developer tasks.
@@ -1693,6 +1782,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1543.004 MITRE Page](https://attack.mitre.org/techniques/T1543/004)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may create or modify Launch Daemons to execute malicious payloads as part of persistence. Launch Daemons are plist files used to interact with Launchd, the service management framework used by macOS. Launch Daemons require elevated privileges to install, are executed for every user on a system prior to login, and run in the background without the need for user interaction. During the macOS initialization startup, the launchd process loads the parameters for launch-on-demand system-level daemons from plist files found in <code>/System/Library/LaunchDaemons/</code> and <code>/Library/LaunchDaemons/</code>. Required Launch Daemons parameters include a <code>Label</code> to identify the task, <code>Program</code> to provide a path to the executable, and <code>RunAtLoad</code> to specify when the task is run. Launch Daemons are often used to provide access to shared resources, updates to software, or conduct automation tasks.(Citation: AppleDocs Launch Agent Daemons)(Citation: Methods of Mac Malware Persistence)(Citation: launchd Keywords for plists)
@@ -1732,6 +1823,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1543.002 MITRE Page](https://attack.mitre.org/techniques/T1543/002)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may create or modify systemd services to repeatedly execute malicious payloads as part of persistence. Systemd is a system and service manager commonly used for managing background daemon processes (also known as services) and other system resources.(Citation: Linux man-pages: systemd January 2014) Systemd is the default initialization (init) system on many Linux distributions replacing legacy init systems, including SysVinit and Upstart, while remaining backwards compatible.  
@@ -1782,6 +1875,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1543.003 MITRE Page](https://attack.mitre.org/techniques/T1543/003)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may create or modify Windows services to repeatedly execute malicious payloads as part of persistence. When Windows boots up, it starts programs or applications called services that perform background system functions.(Citation: TechNet Services) Windows service configuration information, including the file path to the service's executable or recovery programs/commands, is stored in the Windows Registry.
@@ -1828,12 +1923,14 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1484 - Domain or Tenant Policy Modification</summary>
 
----
-
+>[T1484 MITRE Page](https://attack.mitre.org/techniques/T1484)
+>
 ><details><summary>Description</summary>
 >
 > Adversaries may modify the configuration settings of a domain or identity tenant to evade defenses and/or escalate privileges in centrally managed environments. Such services provide a centralized means of managing identity resources such as devices and accounts, and often include configuration settings that may apply between domains or tenants such as trust relationships, identity syncing, or identity federation.
@@ -1877,6 +1974,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1484.001 MITRE Page](https://attack.mitre.org/techniques/T1484/001)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may modify Group Policy Objects (GPOs) to subvert the intended discretionary access controls for a domain, usually with the intention of escalating privileges on the domain. Group policy allows for centralized management of user and computer settings in Active Directory (AD). GPOs are containers for group policy settings made up of files stored within a predictable network path `\<DOMAIN>\SYSVOL\<DOMAIN>\Policies\`.(Citation: TechNet Group Policy Basics)(Citation: ADSecurity GPO Persistence 2016) 
@@ -1922,6 +2021,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1484.002 MITRE Page](https://attack.mitre.org/techniques/T1484/002)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may add new domain trusts, modify the properties of existing domain trusts, or otherwise change the configuration of trust relationships between domains and tenants to evade defenses and/or elevate privileges.Trust details, such as whether or not user identities are federated, allow authentication and authorization properties to apply between domains or tenants for the purpose of accessing shared resources.(Citation: Microsoft - Azure AD Federation) These trust objects may include accounts, credentials, and other authentication material applied to servers, tokens, and domains.
@@ -1954,12 +2055,14 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1611 - Escape to Host</summary>
 
----
-
+>[T1611 MITRE Page](https://attack.mitre.org/techniques/T1611)
+>
 ><details><summary>Description</summary>
 >
 > Adversaries may break out of a container or virtualized environment to gain access to the underlying host. This can allow an adversary access to other containerized or virtualized resources from the host level or to the host itself. In principle, containerized / virtualized resources should provide a clear separation of application functionality and be isolated from the host environment.(Citation: Docker Overview)
@@ -1994,12 +2097,14 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >```
 ></details>
 
+---
+
 </details>
 
 <details><summary>T1546 - Event Triggered Execution</summary>
 
----
-
+>[T1546 MITRE Page](https://attack.mitre.org/techniques/T1546)
+>
 ><details><summary>Description</summary>
 >
 > Adversaries may establish persistence and/or elevate privileges using system mechanisms that trigger execution based on specific events. Various operating systems have means to monitor and subscribe to events such as logons or other user activity such as running specific applications/binaries. Cloud environments may also support various functions and services that monitor and can be invoked in response to specific cloud events.(Citation: Backdooring an AWS account)(Citation: Varonis Power Automate Data Exfiltration)(Citation: Microsoft DART Case Report 001)
@@ -2046,6 +2151,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.008 MITRE Page](https://attack.mitre.org/techniques/T1546/008)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may establish persistence and/or elevate privileges by executing malicious content triggered by accessibility features. Windows contains accessibility features that may be launched with a key combination before a user has logged in (ex: when the user is on the Windows logon screen). An adversary can modify the way these programs are launched to get a command prompt or backdoor without logging in to the system.
@@ -2091,6 +2198,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.009 MITRE Page](https://attack.mitre.org/techniques/T1546/009)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may establish persistence and/or elevate privileges by executing malicious content triggered by AppCert DLLs loaded into processes. Dynamic-link libraries (DLLs) that are specified in the <code>AppCertDLLs</code> Registry key under <code>HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Session Manager\</code> are loaded into every process that calls the ubiquitously used application programming interface (API) functions <code>CreateProcess</code>, <code>CreateProcessAsUser</code>, <code>CreateProcessWithLoginW</code>, <code>CreateProcessWithTokenW</code>, or <code>WinExec</code>. (Citation: Elastic Process Injection July 2017)
@@ -2128,6 +2237,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.010 MITRE Page](https://attack.mitre.org/techniques/T1546/010)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may establish persistence and/or elevate privileges by executing malicious content triggered by AppInit DLLs loaded into processes. Dynamic-link libraries (DLLs) that are specified in the <code>AppInit_DLLs</code> value in the Registry keys <code>HKEY_LOCAL_MACHINE\Software\Microsoft\Windows NT\CurrentVersion\Windows</code> or <code>HKEY_LOCAL_MACHINE\Software\Wow6432Node\Microsoft\Windows NT\CurrentVersion\Windows</code> are loaded by user32.dll into every process that loads user32.dll. In practice this is nearly every program, since user32.dll is a very common library. (Citation: Elastic Process Injection July 2017)
@@ -2167,6 +2278,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.011 MITRE Page](https://attack.mitre.org/techniques/T1546/011)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may establish persistence and/or elevate privileges by executing malicious content triggered by application shims. The Microsoft Windows Application Compatibility Infrastructure/Framework (Application Shim) was created to allow for backward compatibility of software as the operating system codebase changes over time. For example, the application shimming feature allows developers to apply fixes to applications (without rewriting code) that were created for Windows XP so that it will work with Windows 10. (Citation: Elastic Process Injection July 2017)
@@ -2222,6 +2335,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.001 MITRE Page](https://attack.mitre.org/techniques/T1546/001)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may establish persistence by executing malicious content triggered by a file type association. When a file is opened, the default program used to open the file (also called the file association or handler) is checked. File association selections are stored in the Windows Registry and can be edited by users, administrators, or programs that have Registry access or by administrators using the built-in assoc utility.(Citation: Microsoft Change Default Programs)(Citation: Microsoft File Handlers)(Citation: Microsoft Assoc Oct 2017) Applications can modify the file association for a given file extension to call an arbitrary program when a file with the given extension is opened.
@@ -2263,6 +2378,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.015 MITRE Page](https://attack.mitre.org/techniques/T1546/015)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may establish persistence by executing malicious content triggered by hijacked references to Component Object Model (COM) objects. COM is a system within Windows to enable interaction between software components through the operating system.(Citation: Microsoft Component Object Model)  References to various COM objects are stored in the Registry. 
@@ -2297,6 +2414,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.014 MITRE Page](https://attack.mitre.org/techniques/T1546/014)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may gain persistence and elevate privileges by executing malicious content triggered by the Event Monitor Daemon (emond). Emond is a [Launch Daemon](https://attack.mitre.org/techniques/T1543/004) that accepts events from various services, runs them through a simple rules engine, and takes action. The emond binary at <code>/sbin/emond</code> will load any rules from the <code>/etc/emond.d/rules/</code> directory and take action once an explicitly defined event takes place.
@@ -2331,6 +2450,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.012 MITRE Page](https://attack.mitre.org/techniques/T1546/012)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may establish persistence and/or elevate privileges by executing malicious content triggered by Image File Execution Options (IFEO) debuggers. IFEOs enable a developer to attach a debugger to an application. When a process is created, a debugger present in an application’s IFEO will be prepended to the application’s name, effectively launching the new process under the debugger (e.g., <code>C:\dbg\ntsd.exe -g  notepad.exe</code>). (Citation: Microsoft Dev Blog IFEO Mar 2010)
@@ -2372,6 +2493,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.016 MITRE Page](https://attack.mitre.org/techniques/T1546/016)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may establish persistence and elevate privileges by using an installer to trigger the execution of malicious content. Installer packages are OS specific and contain the resources an operating system needs to install applications on a system. Installer packages can include scripts that run prior to installation as well as after installation is complete. Installer scripts may inherit elevated permissions when executed. Developers often use these scripts to prepare the environment for installation, check requirements, download dependencies, and remove files after installation.(Citation: Installer Package Scripting Rich Trouton)
@@ -2407,6 +2530,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.006 MITRE Page](https://attack.mitre.org/techniques/T1546/006)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may establish persistence by executing malicious content triggered by the execution of tainted binaries. Mach-O binaries have a series of headers that are used to perform certain operations when a binary is loaded. The LC_LOAD_DYLIB header in a Mach-O binary tells macOS and OS X which dynamic libraries (dylibs) to load during execution time. These can be added ad-hoc to the compiled binary as long as adjustments are made to the rest of the fields and dependencies.(Citation: Writing Bad Malware for OSX) There are tools available to perform these changes.
@@ -2440,6 +2565,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.007 MITRE Page](https://attack.mitre.org/techniques/T1546/007)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may establish persistence by executing malicious content triggered by Netsh Helper DLLs. Netsh.exe (also referred to as Netshell) is a command-line scripting utility used to interact with the network configuration of a system. It contains functionality to add helper DLLs for extending functionality of the utility.(Citation: TechNet Netsh) The paths to registered netsh.exe helper DLLs are entered into the Windows Registry at <code>HKLM\SOFTWARE\Microsoft\Netsh</code>.
@@ -2472,6 +2599,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.013 MITRE Page](https://attack.mitre.org/techniques/T1546/013)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may gain persistence and elevate privileges by executing malicious content triggered by PowerShell profiles. A PowerShell profile  (<code>profile.ps1</code>) is a script that runs when [PowerShell](https://attack.mitre.org/techniques/T1059/001) starts and can be used as a logon script to customize user environments.
@@ -2515,6 +2644,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.002 MITRE Page](https://attack.mitre.org/techniques/T1546/002)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may establish persistence by executing malicious content triggered by user inactivity. Screensavers are programs that execute after a configurable time of user inactivity and consist of Portable Executable (PE) files with a .scr file extension.(Citation: Wikipedia Screensaver) The Windows screensaver application scrnsave.scr is located in <code>C:\Windows\System32\</code>, and <code>C:\Windows\sysWOW64\</code>  on 64-bit Windows systems, along with screensavers included with base Windows installations.
@@ -2557,6 +2688,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.005 MITRE Page](https://attack.mitre.org/techniques/T1546/005)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may establish persistence by executing malicious content triggered by an interrupt signal. The <code>trap</code> command allows programs and shells to specify commands that will be executed upon receiving interrupt signals. A common situation is a script allowing for graceful termination and handling of common keyboard interrupts like <code>ctrl+c</code> and <code>ctrl+d</code>.
@@ -2589,6 +2722,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.017 MITRE Page](https://attack.mitre.org/techniques/T1546/017)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may maintain persistence through executing malicious content triggered using udev rules. Udev is the Linux kernel device manager that dynamically manages device nodes, handles access to pseudo-device files in the `/dev` directory, and responds to hardware events, such as when external devices like hard drives or keyboards are plugged in or removed. Udev uses rule files with `match keys` to specify the conditions a hardware event must meet and `action keys` to define the actions that should follow. Root permissions are required to create, modify, or delete rule files located in `/etc/udev/rules.d/`, `/run/udev/rules.d/`, `/usr/lib/udev/rules.d/`, `/usr/local/lib/udev/rules.d/`, and `/lib/udev/rules.d/`. Rule priority is determined by both directory and by the digit prefix in the rule filename.(Citation: Ignacio Udev research 2024)(Citation: Elastic Linux Persistence 2024)
@@ -2619,6 +2754,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.004 MITRE Page](https://attack.mitre.org/techniques/T1546/004)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may establish persistence through executing malicious commands triggered by a user’s shell. User [Unix Shell](https://attack.mitre.org/techniques/T1059/004)s execute several configuration scripts at different points throughout the session based on events. For example, when a user opens a command-line interface or remotely logs in (such as via SSH) a login shell is initiated. The login shell executes scripts from the system (<code>/etc</code>) and the user’s home directory (<code>~/</code>) to configure the environment. All login shells on a system use /etc/profile when initiated. These configuration scripts run at the permission level of their directory and are often used to set environment variables, create aliases, and customize the user’s environment. When the shell exits or terminates, additional shell scripts are executed to ensure the shell exits appropriately. 
@@ -2657,6 +2794,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1546.003 MITRE Page](https://attack.mitre.org/techniques/T1546/003)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may establish persistence and elevate privileges by executing malicious content triggered by a Windows Management Instrumentation (WMI) event subscription. WMI can be used to install event filters, providers, consumers, and bindings that execute code when a defined event occurs. Examples of events that may be subscribed to are the wall clock time, user login, or the computer's uptime.(Citation: Mandiant M-Trends 2015)
@@ -2689,12 +2828,14 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1068 - Exploitation for Privilege Escalation</summary>
 
----
-
+>[T1068 MITRE Page](https://attack.mitre.org/techniques/T1068)
+>
 ><details><summary>Description</summary>
 >
 > Adversaries may exploit software vulnerabilities in an attempt to elevate privileges. Exploitation of a software vulnerability occurs when an adversary takes advantage of a programming error in a program, service, or within the operating system software or kernel itself to execute adversary-controlled code. Security constructs such as permission levels will often hinder access to information and use of certain techniques, so adversaries will likely need to perform privilege escalation to include use of software exploitation to circumvent those restrictions.
@@ -2724,12 +2865,14 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >```
 ></details>
 
+---
+
 </details>
 
 <details><summary>T1574 - Hijack Execution Flow</summary>
 
----
-
+>[T1574 MITRE Page](https://attack.mitre.org/techniques/T1574)
+>
 ><details><summary>Description</summary>
 >
 > Adversaries may execute their own malicious payloads by hijacking the way operating systems run programs. Hijacking execution flow can be for the purposes of persistence, since this hijacked execution may reoccur over time. Adversaries may also use these mechanisms to elevate privileges or evade defenses, such as application control or other restrictions on execution.
@@ -2774,6 +2917,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1574.014 MITRE Page](https://attack.mitre.org/techniques/T1574/014)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may execute their own malicious payloads by hijacking how the .NET `AppDomainManager` loads assemblies. The .NET framework uses the `AppDomainManager` class to create and manage one or more isolated runtime environments (called application domains) inside a process to host the execution of .NET applications. Assemblies (`.exe` or `.dll` binaries compiled to run as .NET code) may be loaded into an application domain as executable code.(Citation: Microsoft App Domains) 
@@ -2805,6 +2950,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1574.012 MITRE Page](https://attack.mitre.org/techniques/T1574/012)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may leverage the COR_PROFILER environment variable to hijack the execution flow of programs that load the .NET CLR. The COR_PROFILER is a .NET Framework feature which allows developers to specify an unmanaged (or external of .NET) profiling DLL to be loaded into each .NET process that loads the Common Language Runtime (CLR). These profilers are designed to monitor, troubleshoot, and debug managed code executed by the .NET CLR.(Citation: Microsoft Profiling Mar 2017)(Citation: Microsoft COR_PROFILER Feb 2013)
@@ -2839,6 +2986,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1574.001 MITRE Page](https://attack.mitre.org/techniques/T1574/001)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may abuse dynamic-link library files (DLLs) in order to achieve persistence, escalate privileges, and evade defenses. DLLs are libraries that contain code and data that can be simultaneously utilized by multiple programs. While DLLs are not malicious by nature, they can be abused through mechanisms such as side-loading, hijacking search order, and phantom DLL hijacking.(Citation: unit 42)
@@ -2896,6 +3045,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1574.004 MITRE Page](https://attack.mitre.org/techniques/T1574/004)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may execute their own payloads by placing a malicious dynamic library (dylib) with an expected name in a path a victim application searches at runtime. The dynamic loader will try to find the dylibs based on the sequential order of the search paths. Paths to dylibs may be prefixed with <code>@rpath</code>, which allows developers to use relative paths to specify an array of search paths used at runtime based on the location of the executable.  Additionally, if weak linking is used, such as the <code>LC_LOAD_WEAK_DYLIB</code> function, an application will still execute even if an expected dylib is not present. Weak linking enables developers to run an application on multiple macOS versions as new APIs are added.
@@ -2929,6 +3080,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1574.006 MITRE Page](https://attack.mitre.org/techniques/T1574/006)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may execute their own malicious payloads by hijacking environment variables the dynamic linker uses to load shared libraries. During the execution preparation phase of a program, the dynamic linker loads specified absolute paths of shared libraries from various environment variables and files, such as <code>LD_PRELOAD</code> on Linux or <code>DYLD_INSERT_LIBRARIES</code> on macOS.(Citation: TheEvilBit DYLD_INSERT_LIBRARIES)(Citation: Timac DYLD_INSERT_LIBRARIES)(Citation: Gabilondo DYLD_INSERT_LIBRARIES Catalina Bypass) Libraries specified in environment variables are loaded first, taking precedence over system libraries with the same function name.(Citation: Man LD.SO)(Citation: TLDP Shared Libraries)(Citation: Apple Doco Archive Dynamic Libraries) Each platform's linker uses an extensive list of environment variables at different points in execution. These variables are often used by developers to debug binaries without needing to recompile, deconflict mapped symbols, and implement custom functions in the original library.(Citation: Baeldung LD_PRELOAD)
@@ -2966,6 +3119,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1574.005 MITRE Page](https://attack.mitre.org/techniques/T1574/005)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may execute their own malicious payloads by hijacking the binaries used by an installer. These processes may automatically execute specific binaries as part of their functionality or to perform other actions. If the permissions on the file system directory containing a target binary, or permissions on the binary itself, are improperly set, then the target binary may be overwritten with another binary using user-level permissions and executed by the original process. If the original process and thread are running under a higher permissions level, then the replaced binary will also execute under higher-level permissions, which could include SYSTEM.
@@ -3003,6 +3158,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1574.013 MITRE Page](https://attack.mitre.org/techniques/T1574/013)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may abuse the <code>KernelCallbackTable</code> of a process to hijack its execution flow in order to run their own payloads.(Citation: Lazarus APT January 2022)(Citation: FinFisher exposed ) The <code>KernelCallbackTable</code> can be found in the Process Environment Block (PEB) and is initialized to an array of graphic functions available to a GUI process once <code>user32.dll</code> is loaded.(Citation: Windows Process Injection KernelCallbackTable)
@@ -3038,6 +3195,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1574.007 MITRE Page](https://attack.mitre.org/techniques/T1574/007)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may execute their own malicious payloads by hijacking environment variables used to load libraries. The PATH environment variable contains a list of directories (User and System) that the OS searches sequentially through in search of the binary that was called from a script or the command line. 
@@ -3075,6 +3234,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1574.008 MITRE Page](https://attack.mitre.org/techniques/T1574/008)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may execute their own malicious payloads by hijacking the search order used to load other programs. Because some programs do not call other programs using the full path, adversaries may place their own file in the directory where the calling program is located, causing the operating system to launch their malicious software at the request of the calling program.
@@ -3112,6 +3273,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1574.009 MITRE Page](https://attack.mitre.org/techniques/T1574/009)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may execute their own malicious payloads by hijacking vulnerable file path references. Adversaries can take advantage of paths that lack surrounding quotations by placing an executable in a higher level directory within the path, so that Windows will choose the adversary's executable to launch.
@@ -3147,6 +3310,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1574.010 MITRE Page](https://attack.mitre.org/techniques/T1574/010)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may execute their own malicious payloads by hijacking the binaries used by services. Adversaries may use flaws in the permissions of Windows services to replace the binary that is executed upon service start. These service processes may automatically execute specific binaries as part of their functionality or to perform other actions. If the permissions on the file system directory containing a target binary, or permissions on the binary itself are improperly set, then the target binary may be overwritten with another binary using user-level permissions and executed by the original process. If the original process and thread are running under a higher permissions level, then the replaced binary will also execute under higher-level permissions, which could include SYSTEM.
@@ -3181,6 +3346,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1574.011 MITRE Page](https://attack.mitre.org/techniques/T1574/011)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may execute their own malicious payloads by hijacking the Registry entries used by services. Adversaries may use flaws in the permissions for Registry keys related to services to redirect from the originally specified executable to one that they control, in order to launch their own code when a service starts. Windows stores local service configuration information in the Registry under <code>HKLM\SYSTEM\CurrentControlSet\Services</code>. The information stored under a service's Registry keys can be manipulated to modify a service's execution parameters through tools such as the service controller, sc.exe,  [PowerShell](https://attack.mitre.org/techniques/T1059/001), or [Reg](https://attack.mitre.org/software/S0075). Access to Registry keys is controlled through access control lists and user permissions. (Citation: Registry Key Security)(Citation: malware_hides_service)
@@ -3219,12 +3386,14 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1055 - Process Injection</summary>
 
----
-
+>[T1055 MITRE Page](https://attack.mitre.org/techniques/T1055)
+>
 ><details><summary>Description</summary>
 >
 > Adversaries may inject code into processes in order to evade process-based defenses as well as possibly elevate privileges. Process injection is a method of executing arbitrary code in the address space of a separate live process. Running code in the context of another process may allow access to the process's memory, system/network resources, and possibly elevated privileges. Execution via process injection may also evade detection from security products since the execution is masked under a legitimate process. 
@@ -3269,6 +3438,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1055.004 MITRE Page](https://attack.mitre.org/techniques/T1055/004)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may inject malicious code into processes via the asynchronous procedure call (APC) queue in order to evade process-based defenses as well as possibly elevate privileges. APC injection is a method of executing arbitrary code in the address space of a separate live process. 
@@ -3306,6 +3477,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1055.001 MITRE Page](https://attack.mitre.org/techniques/T1055/001)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may inject dynamic-link libraries (DLLs) into processes in order to evade process-based defenses as well as possibly elevate privileges. DLL injection is a method of executing arbitrary code in the address space of a separate live process.  
@@ -3349,6 +3522,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1055.011 MITRE Page](https://attack.mitre.org/techniques/T1055/011)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may inject malicious code into process via Extra Window Memory (EWM) in order to evade process-based defenses as well as possibly elevate privileges. EWM injection is a method of executing arbitrary code in the address space of a separate live process. 
@@ -3384,6 +3559,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1055.015 MITRE Page](https://attack.mitre.org/techniques/T1055/015)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may abuse list-view controls to inject malicious code into hijacked processes in order to evade process-based defenses as well as possibly elevate privileges. ListPlanting is a method of executing arbitrary code in the address space of a separate live process.(Citation: Hexacorn Listplanting) Code executed via ListPlanting may also evade detection from security products since the execution is masked under a legitimate process.
@@ -3424,6 +3601,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1055.002 MITRE Page](https://attack.mitre.org/techniques/T1055/002)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may inject portable executables (PE) into processes in order to evade process-based defenses as well as possibly elevate privileges. PE injection is a method of executing arbitrary code in the address space of a separate live process. 
@@ -3459,6 +3638,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1055.009 MITRE Page](https://attack.mitre.org/techniques/T1055/009)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may inject malicious code into processes via the /proc filesystem in order to evade process-based defenses as well as possibly elevate privileges. Proc memory injection is a method of executing arbitrary code in the address space of a separate live process. 
@@ -3494,6 +3675,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1055.013 MITRE Page](https://attack.mitre.org/techniques/T1055/013)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may inject malicious code into process via process doppelgänging in order to evade process-based defenses as well as possibly elevate privileges. Process doppelgänging is a method of executing arbitrary code in the address space of a separate live process. 
@@ -3541,6 +3724,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1055.012 MITRE Page](https://attack.mitre.org/techniques/T1055/012)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may inject malicious code into suspended and hollowed processes in order to evade process-based defenses. Process hollowing is a method of executing arbitrary code in the address space of a separate live process.  
@@ -3579,6 +3764,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1055.008 MITRE Page](https://attack.mitre.org/techniques/T1055/008)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may inject malicious code into processes via ptrace (process trace) system calls in order to evade process-based defenses as well as possibly elevate privileges. Ptrace system call injection is a method of executing arbitrary code in the address space of a separate live process. 
@@ -3616,6 +3803,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1055.003 MITRE Page](https://attack.mitre.org/techniques/T1055/003)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may inject malicious code into hijacked processes in order to evade process-based defenses as well as possibly elevate privileges. Thread Execution Hijacking is a method of executing arbitrary code in the address space of a separate live process. 
@@ -3653,6 +3842,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1055.005 MITRE Page](https://attack.mitre.org/techniques/T1055/005)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may inject malicious code into processes via thread local storage (TLS) callbacks in order to evade process-based defenses as well as possibly elevate privileges. TLS callback injection is a method of executing arbitrary code in the address space of a separate live process. 
@@ -3688,6 +3879,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1055.014 MITRE Page](https://attack.mitre.org/techniques/T1055/014)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may inject malicious code into processes via VDSO hijacking in order to evade process-based defenses as well as possibly elevate privileges. Virtual dynamic shared object (vdso) hijacking is a method of executing arbitrary code in the address space of a separate live process. 
@@ -3718,12 +3911,14 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1053 - Scheduled Task/Job</summary>
 
----
-
+>[T1053 MITRE Page](https://attack.mitre.org/techniques/T1053)
+>
 ><details><summary>Description</summary>
 >
 > Adversaries may abuse task scheduling functionality to facilitate initial or recurring execution of malicious code. Utilities exist within all major operating systems to schedule programs or scripts to be executed at a specified date and time. A task can also be scheduled on a remote system, provided the proper authentication is met (ex: RPC and file and printer sharing in Windows environments). Scheduling a task on a remote system typically may require being a member of an admin or otherwise privileged group on the remote system.(Citation: TechNet Task Scheduler Security)
@@ -3759,6 +3954,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1053.002 MITRE Page](https://attack.mitre.org/techniques/T1053/002)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may abuse the [at](https://attack.mitre.org/software/S0110) utility to perform task scheduling for initial or recurring execution of malicious code. The [at](https://attack.mitre.org/software/S0110) utility exists as an executable within Windows, Linux, and macOS for scheduling tasks at a specified time and date. Although deprecated in favor of [Scheduled Task](https://attack.mitre.org/techniques/T1053/005)'s [schtasks](https://attack.mitre.org/software/S0111) in Windows environments, using [at](https://attack.mitre.org/software/S0110) requires that the Task Scheduler service be running, and the user to be logged on as a member of the local Administrators group. In addition to explicitly running the `at` command, adversaries may also schedule a task with [at](https://attack.mitre.org/software/S0110) by directly leveraging the [Windows Management Instrumentation](https://attack.mitre.org/techniques/T1047) `Win32_ScheduledJob` WMI class.(Citation: Malicious Life by Cybereason)
@@ -3815,6 +4012,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1053.007 MITRE Page](https://attack.mitre.org/techniques/T1053/007)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may abuse task scheduling functionality provided by container orchestration tools such as Kubernetes to schedule deployment of containers configured to execute malicious code. Container orchestration jobs run these automated tasks at a specific date and time, similar to cron jobs on a Linux system. Deployments of this type can also be configured to maintain a quantity of containers over time, automating the process of maintaining persistence within a cluster.
@@ -3846,6 +4045,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1053.003 MITRE Page](https://attack.mitre.org/techniques/T1053/003)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may abuse the <code>cron</code> utility to perform task scheduling for initial or recurring execution of malicious code.(Citation: 20 macOS Common Tools and Techniques) The <code>cron</code> utility is a time-based job scheduler for Unix-like operating systems.  The <code> crontab</code> file contains the schedule of cron entries to be run and the specified times for execution. Any <code>crontab</code> files are stored in operating system-specific file paths.
@@ -3880,6 +4081,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1053.005 MITRE Page](https://attack.mitre.org/techniques/T1053/005)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows. The [schtasks](https://attack.mitre.org/software/S0111) utility can be run directly on the command line, or the Task Scheduler can be opened through the GUI within the Administrator Tools section of the Control Panel.(Citation: Stack Overflow) In some cases, adversaries have used a .NET wrapper for the Windows Task Scheduler, and alternatively, adversaries have used the Windows netapi32 library and [Windows Management Instrumentation](https://attack.mitre.org/techniques/T1047) (WMI) to create a scheduled task. Adversaries may also utilize the Powershell Cmdlet `Invoke-CimMethod`, which leverages WMI class `PS_ScheduledTask` to create a scheduled task via an XML path.(Citation: Red Canary - Atomic Red Team)
@@ -3930,6 +4133,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1053.006 MITRE Page](https://attack.mitre.org/techniques/T1053/006)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may abuse systemd timers to perform task scheduling for initial or recurring execution of malicious code. Systemd timers are unit files with file extension <code>.timer</code> that control services. Timers can be set to run on a calendar event or after a time span relative to a starting point. They can be used as an alternative to [Cron](https://attack.mitre.org/techniques/T1053/003) in Linux environments.(Citation: archlinux Systemd Timers Aug 2020) Systemd timers may be activated remotely via the <code>systemctl</code> command line utility, which operates over [SSH](https://attack.mitre.org/techniques/T1021/004).(Citation: Systemd Remote Control)
@@ -3964,12 +4169,14 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >></details>
 ></details>
 >
+---
+
 </details>
 
 <details><summary>T1078 - Valid Accounts</summary>
 
----
-
+>[T1078 MITRE Page](https://attack.mitre.org/techniques/T1078)
+>
 ><details><summary>Description</summary>
 >
 > Adversaries may obtain and abuse credentials of existing accounts as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Compromised credentials may be used to bypass access controls placed on various resources on systems within the network and may even be used for persistent access to remote systems and externally available services, such as VPNs, Outlook Web Access, network devices, and remote desktop.(Citation: volexity_0day_sophos_FW) Compromised credentials may also grant an adversary increased privilege to specific systems or access to restricted areas of the network. Adversaries may choose not to use malware or tools in conjunction with the legitimate access those credentials provide to make it harder to detect their presence.
@@ -4004,6 +4211,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1078.004 MITRE Page](https://attack.mitre.org/techniques/T1078/004)
+>>
 >><details><summary>Description</summary>
 >>
 >> Valid accounts in cloud environments may allow adversaries to perform actions to achieve Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Cloud accounts are those created and configured by an organization for use by users, remote support, services, or for administration of resources within a cloud service provider or SaaS application. Cloud Accounts can exist solely in the cloud; alternatively, they may be hybrid-joined between on-premises systems and the cloud through syncing or federation with other identity sources such as Windows Active Directory.(Citation: AWS Identity Federation)(Citation: Google Federating GC)(Citation: Microsoft Deploying AD Federation)
@@ -4039,6 +4248,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1078.001 MITRE Page](https://attack.mitre.org/techniques/T1078/001)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may obtain and abuse credentials of a default account as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Default accounts are those that are built-into an OS, such as the Guest or Administrator accounts on Windows systems. Default accounts also include default factory/provider set accounts on other types of systems, software, or devices, including the root user account in AWS, the root user account in ESXi, and the default service account in Kubernetes.(Citation: Microsoft Local Accounts Feb 2019)(Citation: AWS Root User)(Citation: Threat Matrix for Kubernetes)
@@ -4071,6 +4282,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1078.002 MITRE Page](https://attack.mitre.org/techniques/T1078/002)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may obtain and abuse credentials of a domain account as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion.(Citation: TechNet Credential Theft) Domain accounts are those managed by Active Directory Domain Services where access and permissions are configured across systems and services that are part of that domain. Domain accounts can cover users, administrators, and services.(Citation: Microsoft AD Accounts)
@@ -4106,6 +4319,8 @@ These techniques often overlap with Persistence techniques, as OS features that 
 >
 ><br>
 >
+>>[T1078.003 MITRE Page](https://attack.mitre.org/techniques/T1078/003)
+>>
 >><details><summary>Description</summary>
 >>
 >> Adversaries may obtain and abuse credentials of a local account as a means of gaining Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Local accounts are those configured by an organization for use by users, remote support, services, or for administration on a single system or service.
