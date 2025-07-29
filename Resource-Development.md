@@ -350,6 +350,7 @@ Resource Development consists of techniques that involve adversaries creating, p
 >></details>
 ></details>
 >
+
 ---
 
 </details>
