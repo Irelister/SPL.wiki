@@ -33,6 +33,14 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 ><details><summary>SPL</summary>
 >
 >```spl
+># Reconnaissance via External Scanning
+>index=bro sourcetype=corelight_conn | stats dc(id.resp_p) as port_count by id.orig_h | where port_count > 20
+>
+># Unusual Ports Accessed
+>index=bro sourcetype=corelight_conn | search id.orig_h!=10.* AND id.orig_h!=192.168.* | stats count by id.orig_h, id.resp_p | where count > 10 AND id.resp_p NOT IN (80, 443, 53)
+>
+># Frequent Inbound Connections to Honeypot or Deception Assets
+>index=network sourcetype=conn_logs dest_ip=DECOY_IP | stats count by src_ip | where count > 5
 >
 >```
 ></details>
@@ -68,6 +76,11 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># IP Range Scanning from Single Source
+>>index=bro sourcetype=corelight_conn | stats dc(id.resp_h) as dest_count by id.orig_h | where dest_count > 50
+>>
+>># Sequential IP Address Targeting
+>>index=zeek sourcetype=corelight_conn | eval octet=split(id.resp_h, ".") | eval last_octet=mvindex(octet, 3) | stats values(last_octet) as octets by id.orig_h | where mvcount(octets) > 20
 >>
 >>```
 >></details>
@@ -104,6 +117,11 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Nmap or Vulnerability Scanner User-Agent
+>>index=zeek sourcetype=corelight_http | search user_agent IN ("Mozilla/5.0 (compatible; Nmap Scripting Engine)", "Nikto", "Nessus")
+>>
+>># Multiple Vulnerability Checks to Same Host
+>>index=corelight sourcetype=corelight_http | stats dc(uri) as unique_uris by id.orig_h, id.resp_h | where unique_uris > 15
 >>
 >>```
 >></details>
@@ -141,6 +159,11 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Common Web Brute Forcing Paths
+>>index=zeek sourcetype=corelight_http | search uri IN ("/admin", "/login", "/wp-login.php", "/phpmyadmin")
+>>
+>># Multiple 404 Errors from Single IP
+>>index=zeek sourcetype=corelight_http status_code=404 | stats count by id.orig_h | where count > 20
 >>
 >>```
 >></details>
@@ -178,6 +201,14 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 ><details><summary>SPL</summary>
 >
 >```spl
+># Multiple WHOIS Requests from Internal Host
+>index=network sourcetype=bro_dns OR sourcetype=corelight_dns | search query="whois.*" | stats count by id.orig_h | where count > 5
+>
+># External Access to Public Employee Directories
+>index=proxy sourcetype=squid OR sourcetype=web_proxy | search uri_domain IN ("linkedin.com", "zoominfo.com", "rocketreach.co") | stats count by src_ip, uri_domain
+>
+># Unusual DNS Queries to Personal Data Aggregator Domains
+>index=bro sourcetype=corelight_dns | search query IN ("*.spokeo.com", "*.pipl.com", "*.whitepages.com") | stats count by id.orig_h, query
 >
 >```
 ></details>
@@ -210,7 +241,6 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
->>
 >>```
 >></details>
 ></details>
@@ -242,7 +272,6 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
->>
 >>```
 >></details>
 ></details>
@@ -275,6 +304,14 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Access to Company Info Pages
+>>index=web sourcetype=web_proxy OR sourcetype=squid | search uri_domain IN ("linkedin.com/company", "crunchbase.com/organization", "bloomberg.com/profile/company") | stats count by src_ip, uri_domain
+>>
+>># Scraping of Company Contact Information
+>>index=web sourcetype=web_proxy OR sourcetype=corelight_http | search uri_path IN ("/about", "/contact", "/leadership", "/team") | stats count by src_ip, uri_path | where count > 10
+>>
+>># DNS Queries to Internal Company Subdomains
+>>index=bro sourcetype=corelight_dns | search query="*.internal.corpdomain.com" | stats count by id.orig_h, query
 >>
 >>```
 >></details>
@@ -308,6 +345,14 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Access to Employee Directory Pages
+>>index=web sourcetype=web_proxy OR sourcetype=corelight_http | search uri_path IN ("/team", "/staff", "/employees", "/leadership") | stats count by src_ip, uri_path | where count > 10
+>>
+>># External Lookups on Professional Networking Sites
+>>index=web sourcetype=web_proxy OR sourcetype=squid | search uri_domain="linkedin.com" AND uri_path="/in/" | stats count by src_ip, uri_path
+>>
+>># Search Engine Queries for Employee Lists
+>>index=web sourcetype=web_proxy | search uri_query="site:linkedin.com AND company_name" | stats count by src_ip, uri_query
 >>
 >>```
 >></details>
@@ -347,6 +392,17 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 ><details><summary>SPL</summary>
 >
 >```spl
+># External Requests to Identity Providers
+>index=web sourcetype=web_proxy OR sourcetype=squid | search uri_domain IN ("login.microsoftonline.com", "accounts.google.com", "id.apple.com") | stats count by src_ip, uri_domain
+>
+># Multiple User-Agent Variants Accessing the Same Identity Resource
+>index=web sourcetype=corelight_http | search uri_path IN ("/login", "/sso", "/auth") | stats dc(user_agent) as ua_count by src_ip, uri_path | where ua_count > 5
+>
+># Outbound Connections to People Aggregation Services
+>index=web sourcetype=web_proxy | search uri_domain IN ("pipl.com", "truepeoplesearch.com", "whitepages.com") | stats count by src_ip, uri_domain
+>
+># Search Engine Queries for Personal Identity Data
+>index=web sourcetype=web_proxy | search uri_query="intext:name OR username site:github.com" | stats count by src_ip, uri_query
 >
 >```
 ></details>
@@ -382,6 +438,17 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Access to Password Reset Pages
+>>index=web sourcetype=web_proxy OR sourcetype=corelight_http | search uri_path IN ("/forgot-password", "/reset-password", "/account-recovery") | stats count by src_ip, uri_path | where count > 10
+>>
+>># Search Engine Queries for Leaked Credentials
+>>index=web sourcetype=web_proxy | search uri_query IN ("site:pastebin.com password", "inurl:login filetype:log") | stats count by src_ip, uri_query
+>>
+>># Outbound Connections to Credential Dump Sites
+>>index=web sourcetype=web_proxy | search uri_domain IN ("pastebin.com", "ghostbin.com", "termbin.com") | stats count by src_ip, uri_domain
+>>
+>># Access to Public GitHub Gists with Potential Credential Keywords
+>>index=web sourcetype=web_proxy | search uri_domain="gist.github.com" OR uri_domain="raw.githubusercontent.com" | search uri_path="*password*" OR uri_path="*secret*" | stats count by src_ip, uri_path
 >>
 >>```
 >></details>
@@ -419,6 +486,17 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Search Engine Queries for Organization Email Addresses
+>>index=web sourcetype=web_proxy | search uri_query="@example.com site:linkedin.com" | stats count by src_ip, uri_query
+>>
+>># Access to Email Harvesting Tools or Sites
+>>index=web sourcetype=web_proxy | search uri_domain IN ("hunter.io", "email-format.com", "rocketreach.co") | stats count by src_ip, uri_domain
+>>
+>># Monitoring for Scraping Activity on Contact Pages
+>>index=web sourcetype=corelight_http OR sourcetype=web_proxy | search uri_path IN ("/contact", "/about", "/team") | stats count by src_ip, uri_path | where count > 10
+>>
+>># Use of Automated Tools for Email Collection
+>>index=web sourcetype=web_proxy | regex uri_path=".*(email|@).*" | stats count by src_ip, uri_path | where count > 50
 >>
 >>```
 >></details>
@@ -451,6 +529,14 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Access to Social Media Profiles
+>>index=web sourcetype=web_proxy | search uri_domain IN ("facebook.com", "twitter.com", "instagram.com", "linkedin.com") | stats count by src_ip, uri_domain
+>>
+>># Frequent Access to Public Posts or User Content
+>>index=web sourcetype=corelight_http | search uri_path IN ("/posts", "/status", "/photos", "/videos") | stats count by src_ip, uri_path | where count > 20
+>>
+>># Use of Social Media API Endpoints
+>>index=web sourcetype=web_proxy | search uri_path IN ("/api/v1/users", "/api/v2/profile", "/api/followers") | stats count by src_ip, uri_path
 >>
 >>```
 >></details>
@@ -485,6 +571,17 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 ><details><summary>SPL</summary>
 >
 >```spl
+># ARP Scanning Detected
+>index=bro sourcetype=corelight_arp | stats count by id.orig_h, id.resp_h | where count > 100
+>
+># ICMP Sweep Detection
+>index=bro sourcetype=corelight_icmp | stats dc(id.resp_h) as target_count by id.orig_h | where target_count > 20
+>
+># Port Scanning via SYN Packets
+>index=bro sourcetype=corelight_conn | where tcp_flags="S" | stats dc(id.resp_p) as port_count by id.orig_h | where port_count > 50
+>
+># DNS Zone Transfer Attempt
+>index=bro sourcetype=corelight_dns | search query_type="AXFR" | stats count by id.orig_h, query
 >
 >```
 ></details>
@@ -518,6 +615,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Port Scanning
+>>index=bro sourcetype=corelight_conn | stats dc(id.resp_p) as dest_ports by id.orig_h | where dest_ports > 100
 >>
 >>```
 >></details>
@@ -550,6 +649,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># IP Address Scanning
+>>index=bro sourcetype=corelight_conn | stats dc(id.resp_h) as dest_ips by id.orig_h | where dest_ips > 50
 >>
 >>```
 >></details>
@@ -582,7 +683,6 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
->>
 >>```
 >></details>
 ></details>
@@ -614,7 +714,6 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
->>
 >>```
 >></details>
 ></details>
@@ -646,6 +745,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># DNS Zone Transfer
+>>index=bro sourcetype=corelight_dns | search query_type="AXFR" | stats count by id.orig_h, query
 >>
 >>```
 >></details>
@@ -678,6 +779,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Network Service Scanning
+>>index=bro sourcetype=corelight_conn | stats count by id.resp_h, id.orig_h, id.resp_p | eventstats dc(id.resp_p) as port_count by id.orig_h, id.resp_h | where port_count > 20
 >>
 >>```
 >></details>
@@ -712,6 +815,17 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 ><details><summary>SPL</summary>
 >
 >```spl
+># Access to Host Configuration Files
+>index=web sourcetype=corelight_http OR sourcetype=web_proxy | search uri_path IN ("/etc/passwd", "/etc/hosts", "/proc/version") | stats count by src_ip, uri_path
+>
+># SMB or NetBIOS Host Enumeration
+>index=network sourcetype=bro_smb OR sourcetype=corelight_smb | stats count by id.orig_h, id.resp_h, smb_command | where smb_command IN ("SessionSetup", "TreeConnect")
+>
+># SNMP Walk or Queries
+>index=network sourcetype=snmp | stats count by src_ip, community_string | where count > 10
+>
+># Requests for System Information Pages
+>index=web sourcetype=corelight_http | search uri_path IN ("/server-info", "/status", "/info") | stats count by src_ip, uri_path
 >
 >```
 ></details>
@@ -743,6 +857,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Windows Registry Queries
+>>index=sysmon EventCode=4663 ObjectName="*Registry*" | stats count by user, host, ObjectName
 >>
 >>```
 >></details>
@@ -775,6 +891,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Windows Management Instrumentation (WMI) Queries
+>>index=sysmon EventCode=4688 CommandLine="*wmic*" | stats count by host, user, CommandLine
 >>
 >>```
 >></details>
@@ -807,6 +925,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># System Information Discovery Commands
+>>index=sysmon EventCode=4688 CommandLine IN ("systeminfo", "hostname", "ver") | stats count by host, user, CommandLine
 >>
 >>```
 >></details>
@@ -839,6 +959,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Requests for System Logs or Status Pages
+>>index=web sourcetype=corelight_http | search uri_path IN ("/logs", "/status", "/healthcheck") | stats count by src_ip, uri_path
 >>
 >>```
 >></details>
@@ -884,6 +1006,17 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 ><details><summary>SPL</summary>
 >
 >```spl
+># Unusual Email Subject Patterns
+>index=email sourcetype=mail_logs | search subject IN ("Request for Information", "Urgent Update", "Verify Account") | stats count by sender, recipient, subject
+>
+># High Volume of Email Links Clicked
+>index=proxy sourcetype=web_proxy | search uri_query="phish" OR uri_query="login" | stats count by src_ip | where count > 10
+>
+># Emails Containing Suspicious Attachments
+>index=email sourcetype=mail_logs | search attachment_extension IN ("exe", "scr", "js") | stats count by sender, recipient, attachment_extension
+>
+># Clicks on Known Phishing Domains
+>index=proxy sourcetype=web_proxy | search uri_domain IN ("phishingsite.com", "maliciousdomain.net") | stats count by src_ip, uri_domain
 >
 >```
 ></details>
@@ -918,6 +1051,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Spearphishing Link
+>>index=email sourcetype=mail_logs | search uri_domain IN ("maliciousdomain.net", "phishingsite.com") | stats count by sender, recipient, uri_domain
 >>
 >>```
 >></details>
@@ -963,6 +1098,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Spearphishing via Service
+>>index=web sourcetype=web_proxy | search uri_domain IN ("linkedin.com", "slack.com", "teams.microsoft.com") | stats count by src_ip, uri_domain
 >>
 >>```
 >></details>
@@ -1000,6 +1137,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Spearphishing Attachment
+>>index=email sourcetype=mail_logs | search attachment_name IN ("invoice.doc", "invoice.xls", "payment.pdf") | stats count by sender, recipient, attachment_name
 >>
 >>```
 >></details>
@@ -1035,6 +1174,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># User-Submitted Content
+>>index=web sourcetype=corelight_http | search uri_path IN ("/submit", "/contact", "/feedback") | stats count by src_ip, uri_path
 >>
 >>```
 >></details>
@@ -1069,6 +1210,17 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 ><details><summary>SPL</summary>
 >
 >```spl
+># Search Queries on Public Code Repositories
+>index=web sourcetype=web_proxy | search uri_query IN ("password", "api_key", "secret") | search uri_domain IN ("github.com", "gitlab.com") | stats count by src_ip, uri_query, uri_domain
+>
+># Access to Public Issue Trackers or Bug Reports
+>index=web sourcetype=web_proxy | search uri_domain IN ("jira.example.com", "bugs.example.com") | stats count by src_ip, uri_domain
+>
+># Downloads of Configuration or Script Files
+>index=web sourcetype=corelight_http | search uri_path IN (*.sh, *.yml, *.conf) | stats count by src_ip, uri_path
+>
+># Queries for Database Credentials or Keys
+>index=web sourcetype=web_proxy | search uri_query IN ("db_password", "db_user", "access_key") | stats count by src_ip, uri_query
 >
 >```
 ></details>
@@ -1100,6 +1252,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Access to Public Bug Trackers
+>>index=web sourcetype=web_proxy | search uri_domain IN ("jira.example.com", "bugs.example.com") | stats count by src_ip, uri_domain
 >>
 >>```
 >></details>
@@ -1132,6 +1286,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># GitHub Repository Searches
+>>index=web sourcetype=web_proxy | search uri_domain="github.com" AND uri_query IN ("password", "secret", "token") | stats count by src_ip, uri_query
 >>
 >>```
 >></details>
@@ -1166,6 +1322,17 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 ><details><summary>SPL</summary>
 >
 >```spl
+># Automated Website Crawling
+>index=web sourcetype=corelight_http OR sourcetype=web_proxy | stats count by src_ip, uri_domain, uri_path | eventstats sum(count) as total_requests by src_ip, uri_domain | where total_requests > 100
+>
+># Access to Robots.txt Files
+>index=web sourcetype=corelight_http | search uri_path="/robots.txt" | stats count by src_ip, uri_domain
+>
+># Searches for Subdomains
+>index=bro sourcetype=corelight_dns | search query_type="A" OR query_type="CNAME" | stats count by id.orig_h, query | where query LIKE "%.example.com"
+>
+># Requests to Sensitive URLs
+>index=web sourcetype=corelight_http | search uri_path IN ("/admin", "/backup", "/config") | stats count by src_ip, uri_path
 >
 >```
 ></details>
@@ -1197,6 +1364,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Access to Sensitive Web Resources
+>>index=web sourcetype=corelight_http | search uri_path IN ("/admin", "/backup", "/config") | stats count by src_ip, uri_path
 >>
 >>```
 >></details>
@@ -1229,6 +1398,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Automated Subdomain Discovery
+>>index=bro sourcetype=corelight_dns | stats count by id.orig_h, query | where query LIKE "%.example.com" AND count > 50
 >>
 >>```
 >></details>
@@ -1261,6 +1432,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Website Mirroring
+>>index=web sourcetype=corelight_http | search user_agent IN ("Wget/*", "HTTrack/*") | stats count by src_ip, user_agent
 >>
 >>```
 >></details>
@@ -1293,7 +1466,6 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
->>
 >>```
 >></details>
 ></details>
@@ -1325,6 +1497,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Search Engine Discovery
+>>index=web sourcetype=web_proxy | search uri_domain IN ("google.com", "bing.com", "duckduckgo.com") AND uri_query="example.com" | stats count by src_ip, uri_domain
 >>
 >>```
 >></details>
@@ -1359,6 +1533,17 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 ><details><summary>SPL</summary>
 >
 >```spl
+># Queries for Public Metadata
+>index=web sourcetype=web_proxy | search uri_domain IN ("metadata.google.internal", "169.254.169.254") | stats count by src_ip, uri_domain
+>
+># Access to Public Code or Data Repositories
+>index=web sourcetype=web_proxy | search uri_domain IN ("github.com", "gitlab.com", "bitbucket.org") | stats count by src_ip, uri_domain
+>
+># Download of Public Configuration Files
+>index=web sourcetype=corelight_http | search uri_path IN (*.yml, *.json, *.conf) | stats count by src_ip, uri_path
+>
+># Searches for API Keys or Credentials
+>index=web sourcetype=web_proxy | search uri_query IN ("api_key", "token", "secret") | stats count by src_ip, uri_query
 >
 >```
 ></details>
@@ -1392,6 +1577,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Download of Public DevOps Files
+>>index=web sourcetype=corelight_http | search uri_path IN (*.yml, *.json, *.conf, *.sh) | stats count by src_ip, uri_path
 >>
 >>```
 >></details>
@@ -1424,6 +1611,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Search Code Repositories for Secrets
+>>index=web sourcetype=web_proxy | search uri_domain IN ("github.com", "gitlab.com") AND uri_query IN ("password", "secret", "token") | stats count by src_ip, uri_query
 >>
 >>```
 >></details>
@@ -1456,6 +1645,8 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Cloud Metadata API Access
+>>index=web sourcetype=web_proxy | search uri_domain IN ("169.254.169.254", "metadata.google.internal") | stats count by src_ip, uri_domain
 >>
 >>```
 >></details>
@@ -1491,6 +1682,17 @@ Reconnaissance consists of techniques that involve adversaries actively or passi
 ><details><summary>SPL</summary>
 >
 >```spl
+># Automated Website Crawling
+>index=web sourcetype=corelight_http OR sourcetype=web_proxy | stats count by src_ip, uri_domain, uri_path | eventstats sum(count) as total_requests by src_ip, uri_domain | where total_requests > 100
+>
+># Access to Robots.txt Files
+>index=web sourcetype=corelight_http | search uri_path="/robots.txt" | stats count by src_ip, uri_domain
+>
+># Search for Subdomains
+>index=bro sourcetype=corelight_dns | search query_type="A" OR query_type="CNAME" | stats count by id.orig_h, query | where query LIKE "%.example.com"
+>
+># Requests to Sensitive URLs
+>index=web sourcetype=corelight_http | search uri_path IN ("/admin", "/backup", "/config") | stats count by src_ip, uri_path
 >
 >```
 ></details>
