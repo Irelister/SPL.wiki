@@ -29,6 +29,20 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect Unusual HTTP Traffic Patterns
+>index=bro sourcetype=corelight_http 
+| stats count by src_ip, uri_path, user_agent 
+| where count > 100
+>
+># Detect Suspicious DNS Query Activity
+>index=bro sourcetype=corelight_dns 
+| stats count by query, src_ip 
+| where count > 200
+>
+># Detect Malicious SSL/TLS Connections
+>index=bro sourcetype=corelight_ssl 
+| stats count by ja3, subject 
+| where count < 10
 >
 >```
 ></details>
@@ -62,6 +76,10 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect DNS Protocol for C2
+>>index=bro sourcetype=corelight_dns 
+| stats count by src_ip, query 
+| where count > 100
 >>
 >>```
 >></details>
@@ -94,6 +112,9 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect File Transfer Protocols (FTP/SFTP)
+>>index=bro sourcetype=corelight_ftp OR sourcetype=corelight_sftp 
+| stats count by src_ip, dest_ip
 >>
 >>```
 >></details>
@@ -126,6 +147,9 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect Mail Protocols (SMTP/IMAP/POP3)
+>>index=bro sourcetype=corelight_smtp OR sourcetype=corelight_imap OR sourcetype=corelight_pop3 
+| stats count by src_ip, dest_ip
 >>
 >>```
 >></details>
@@ -158,7 +182,6 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
->>
 >>```
 >></details>
 ></details>
@@ -192,6 +215,9 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect Web Protocols (HTTP/HTTPS) for C2
+>>index=bro sourcetype=corelight_http OR sourcetype=corelight_ssl 
+| stats count by src_ip, dest_ip, uri
 >>
 >>```
 >></details>
@@ -224,6 +250,20 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect SMB File Transfers to External Devices
+>index=bro sourcetype=corelight_smb_files | stats count by id.orig_h, id.resp_h, filename, action, mime_type | where action="SMB::WRITE" OR action="SMB::CREATE"
+>
+># Detect File Access on Mounted USB Storage
+>index=bro sourcetype=corelight_files | search fuid=* | where like(filenames, "/mnt/usb%") OR like(filenames, "E:\\%") | stats count by src_ip, filename, mime_type, seen_bytes
+>
+># Detect USB Enumeration via SMB or NetBIOS
+>index=bro sourcetype=corelight_smb_mapping OR sourcetype=corelight_smb_files | where share_name="USB" OR like(share_name, "%removable%") | stats count by id.orig_h, share_name, path
+>
+># Detect Repeated File Transfers to Same Host via SMB
+>index=bro sourcetype=corelight_smb_files | where action="SMB::WRITE" | stats count by id.orig_h, id.resp_h, filename | where count > 10
+>
+># Detect File Transfer with Air-Gapped Host
+>index=bro sourcetype=corelight_smb_files | stats count as smb_count by id.resp_h | join id.resp_h [ search index=bro NOT sourcetype=corelight_smb_files | stats count as other_count by id.resp_h ] | where smb_count > 0 AND isnull(other_count)
 >
 >```
 ></details>
@@ -263,6 +303,20 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect AWS S3 Object Enumeration via HTTP
+>index=bro sourcetype=corelight_http | where like(host, "%.s3.amazonaws.com") OR like(uri, "%s3%") | where method IN ("GET", "HEAD", "PUT") | search uri="*?list-type=*" OR uri="*?prefix=*" | stats count by src_ip, host, uri, method, user_agent
+>
+># Detect Google Cloud Storage Enumeration
+>index=bro sourcetype=corelight_http | where like(host, "storage.googleapis.com") OR like(uri, "/storage/v1/b/") | search uri="*?alt=json*" OR uri="*?projection=full*" | stats count by src_ip, host, uri, method, user_agent
+>
+># Detect Azure Blob Storage Enumeration
+>index=bro sourcetype=corelight_http | where like(host, "%.blob.core.windows.net") | search uri="*restype=container*" AND uri="*comp=list*" | stats count by src_ip, host, uri, method
+>
+># Detect Repeated 403/404 Responses from Cloud Storage
+>index=bro sourcetype=corelight_http | where like(host, "%.s3.amazonaws.com") OR like(host, "storage.googleapis.com") OR like(host, "%.blob.core.windows.net") | where status_code IN (403, 404) | stats count by src_ip, host, uri, status_code | where count > 10
+>
+># Detect Programmatic Access via Suspicious User-Agents
+>index=bro sourcetype=corelight_http | where like(host, "%.s3.amazonaws.com") OR like(host, "%.blob.core.windows.net") OR like(host, "storage.googleapis.com") | search user_agent!="aws-sdk" AND user_agent!="Boto3" AND user_agent!="curl*" | stats count by src_ip, host, user_agent, uri
 >
 >```
 ></details>
@@ -293,6 +347,16 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect Base64 Encoded Data in HTTP Requests
+>index=bro sourcetype=corelight_http 
+| search body="*base64*" OR body="*=?*" 
+| stats count by src_ip, uri_path
+>
+># Detect High Entropy Data in DNS Queries
+>index=bro sourcetype=corelight_dns 
+| eval entropy=entropy(query) 
+| where entropy > 3.5 
+| stats count by src_ip, query
 >
 >```
 ></details>
@@ -321,6 +385,10 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect Hex Encoding
+>>index=bro sourcetype=corelight_http 
+| regex body="[0-9a-fA-F]{40,}" 
+| stats count by src_ip
 >>
 >>```
 >></details>
@@ -350,6 +418,10 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect Base64 Encoding
+>>index=bro (sourcetype=corelight_http OR sourcetype=corelight_dns) 
+| search body="*base64*" OR query="*base64*" 
+| stats count by src_ip
 >>
 >>```
 >></details>
@@ -381,6 +453,20 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect Base64 or Hex Encoded Data in HTTP URIs
+>index=bro sourcetype=corelight_http | eval uri_len = len(uri) | where uri_len > 100 | rex field=uri "(?<encoded>[A-Za-z0-9+/]{40,}={0,2})" | where isnotnull(encoded) | stats count by src_ip, uri, host, user_agent
+>
+># Detect Oversized HTTP POST Requests
+>index=bro sourcetype=corelight_http method=POST | stats avg(request_body_len) as avg_len by src_ip, uri | where avg_len > 100000 | sort - avg_len
+>
+># Detect File Transfers with Encoded or Compressed MIME Types
+>index=bro sourcetype=corelight_files | where mime_type IN ("application/base64", "application/gzip", "application/octet-stream") | stats count by src_ip, filename, mime_type, seen_bytes
+>
+># Detect Use of SSL on Non-Standard Ports
+>index=bro sourcetype=corelight_ssl | where id.resp_p != 443 | stats count by id.orig_h, id.resp_h, id.resp_p
+>
+># Detect HTTP Requests with Missing or Suspicious User-Agent
+>index=bro sourcetype=corelight_http | where user_agent="-" OR len(user_agent) < 10 | stats count by src_ip, uri, user_agent, host
 >
 >```
 ></details>
@@ -409,6 +495,11 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect Excessively Large HTTP POSTs with Small Content
+>>index=bro sourcetype=corelight_http method=POST | stats avg(request_body_len) as avg_len by src_ip, uri | where avg_len > 500000 | sort - avg_len
+>>
+>># Detect Unusual File Size in Uploads
+>>index=bro sourcetype=corelight_files | where seen_bytes > 1000000 | search mime_type="application/octet-stream" | stats count by src_ip, filename, seen_bytes, mime_type
 >>
 >>```
 >></details>
@@ -442,6 +533,14 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect Non-Browser User Agents to Web Services
+>>index=bro sourcetype=corelight_http | where like(host, "%facebook.com") OR like(host, "%github.com") | where user_agent NOT IN ("Mozilla*", "Chrome*", "Safari*") | stats count by src_ip, host, uri, user_agent
+>>
+>># Detect Suspicious SSL Certificate Subjects
+>>index=bro sourcetype=corelight_ssl | search subject="*Microsoft*" OR subject="*Google*" | where issuer != "Google Trust Services" AND issuer != "Microsoft Corporation" | stats count by id.resp_h, subject, issuer
+>>
+>># Detect Use of HTTPS on Non-Standard Ports
+>>index=bro sourcetype=corelight_ssl | where id.resp_p != 443 | stats count by id.orig_h, id.resp_h, id.resp_p
 >>
 >>```
 >></details>
@@ -471,6 +570,14 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect Image Files with Suspicious Upload Patterns
+>>index=bro sourcetype=corelight_files | where mime_type IN ("image/jpeg", "image/png") | where seen_bytes > 500000 | stats count by src_ip, filename, mime_type, seen_bytes
+>>
+>># Detect DNS Queries for Image-Hosting Domains
+>>index=bro sourcetype=corelight_dns | where query IN ("i.imgur.com", "cdn.discordapp.com", "pastebin.com", "ibb.co") | stats count by src_ip, query
+>>
+>># Detect Unusual HTTP Downloads of Image Files
+>>index=bro sourcetype=corelight_http | where like(uri, "%.jpg") OR like(uri, "%.png") | where len(user_agent) < 10 OR user_agent="-" | stats count by src_ip, uri, user_agent, status_code
 >>
 >>```
 >></details>
@@ -506,6 +613,8 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect Suspicious Dynamic DNS Usage
+>index=bro sourcetype=corelight_dns | search query IN ("*.duckdns.org", "*.no-ip.com", "*.dyndns.org", "*.dynv6.net") | stats count by src_ip, query, resp_ip
 >
 >```
 ></details>
@@ -536,6 +645,11 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect Predictable DNS Beaconing Intervals
+>>index=bro sourcetype=corelight_dns | streamstats current=f last(_time) as last_time by src_ip, query | eval interval=_time - last_time | stats avg(interval) as avg_interval, stdev(interval) as stddev_interval by src_ip, query | where avg_interval > 10 AND stddev_interval < 5 | sort - avg_interval
+>>
+>># Detect Repetitive DNS Queries with Changing Subdomains
+>>index=bro sourcetype=corelight_dns | eval base_domain=replace(query, "^[^.]+\.([^.]+\.[^.]+)$", "\1") | stats dc(query) as subdomain_variants by src_ip, base_domain | where subdomain_variants > 10 | sort - subdomain_variants
 >>
 >>```
 >></details>
@@ -571,6 +685,11 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect High Volume of Unique Failed DNS Queries
+>>index=bro sourcetype=corelight_dns | where query !~ "^([a-z0-9-]+\.)+[a-z]{2,}$" | stats dc(query) as uniq_queries, count by src_ip | where uniq_queries > 100 AND count > 100 | sort - uniq_queries
+>>
+>># Detect DNS Queries with High Entropy
+>>index=bro sourcetype=corelight_dns | eval subdomain=split(query, ".")[0] | eval entropy=length(subdomain)/ln(length(subdomain)) | where entropy > 3.5 | stats count by src_ip, query, entropy | sort - entropy
 >>
 >>```
 >></details>
@@ -605,6 +724,11 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect High-Frequency DNS Responses with Changing IPs
+>>index=bro sourcetype=corelight_dns | stats dc(resp_ip) as unique_ips, count by query | where unique_ips > 5 AND count > 10 | sort - unique_ips
+>>
+>># Detect DNS Responses with Very Low TTL Values
+>>index=bro sourcetype=corelight_dns | where ttl < 60 | stats count by query, resp_ip, ttl | sort - count
 >>
 >>```
 >></details>
@@ -638,6 +762,11 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect External Encrypted Connections to Non-Standard Ports
+>index=bro sourcetype=corelight_ssl | where dest_port NOT IN (443, 8443) | stats count by src_ip, dest_ip, dest_port, ja3, subject
+>
+># Detect Unusual JA3 Fingerprints
+>index=bro sourcetype=corelight_ssl | stats count by ja3 | where count < 10 | sort count
 >
 >```
 ></details>
@@ -670,6 +799,11 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect SSH Connections to Unusual External Hosts
+>>index=bro sourcetype=corelight_ssh | where dest_port != 22 | stats count by src_ip, dest_ip, dest_port, server_host_key_alg
+>>
+>># Detect SSH Sessions with Abnormal Durations or Frequencies
+>>index=bro sourcetype=corelight_ssh | stats count, avg(duration), max(duration) by src_ip, dest_ip | where count > 10 OR max(duration) > 3600
 >>
 >>```
 >></details>
@@ -701,6 +835,11 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect Custom SSL/TLS Clients with Rare JA3
+>>index=bro sourcetype=corelight_ssl | stats count by ja3, src_ip | where count < 5 | sort - count
+>>
+>># Detect Self-Signed Certificates or Unusual Certificate Subjects
+>>index=bro sourcetype=corelight_ssl | where validation_status="self signed certificate" OR subject !~ "\.com$|\.org$|\.net$" | stats count by src_ip, subject, issuer, ja3
 >>
 >>```
 >></details>
@@ -733,6 +872,17 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect Multiple C2 Channels from Same Source Host
+>index=bro (sourcetype=corelight_ssl OR sourcetype=corelight_dns OR sourcetype=corelight_ssh) | stats values(sourcetype) as protocols, dc(sourcetype) as proto_count by src_ip | where proto_count > 1
+>
+># Detect DNS and SSL Communication to Same Host
+>index=bro (sourcetype=corelight_dns OR sourcetype=corelight_ssl) | stats values(sourcetype) as types by src_ip, dest_ip | where mvcount(types) > 1
+>
+># Detect Repeated Connection Failures Followed by Alternate Protocol Use
+>index=bro sourcetype=corelight_conn | stats values(proto) as protos, values(service) as services, count by src_ip, dest_ip | where mvcount(protos) > 1 AND mvcount(services) > 1
+>
+># Detect Pattern of Sequential Protocol Switching
+>index=bro (sourcetype=corelight_ssl OR sourcetype=corelight_ssh OR sourcetype=corelight_http) | sort 0 src_ip _time | streamstats current=f last(sourcetype) as last_proto by src_ip | eval switched=if(sourcetype != last_proto, 1, 0) | stats sum(switched) as switches by src_ip | where switches > 2
 >
 >```
 ></details>
@@ -772,6 +922,17 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect Command-Line File Deletion Activity
+>index=bro sourcetype=corelight_process | search cmd_line="*del *" OR cmd_line="*rm *" OR cmd_line="*Remove-Item*" | stats count by host, user, cmd_line, parent_process, process_name
+>
+># Detect Deletion of Event Logs via Process Monitoring
+>index=bro sourcetype=corelight_process | search cmd_line="*wevtutil cl*" OR cmd_line="*Clear-EventLog*" | stats count by host, user, cmd_line, parent_process
+>
+># Detect File Deletion of Security Artifacts (Logs, Tools)
+>index=bro sourcetype=corelight_files | where action="deleted" AND (fuid LIKE "%log%" OR fuid LIKE "%dump%" OR fuid LIKE "%mimikatz%") | stats count by src_ip, filename, uid
+>
+># Detect Scheduled Tasks or Scripts That Remove Artifacts
+>index=bro sourcetype=corelight_process | search cmd_line="*schtasks*" OR cmd_line="*at *" OR cmd_line="*cron*" | search cmd_line="*del *" OR cmd_line="*rm *" | stats count by host, cmd_line, user
 >
 >```
 ></details>
@@ -814,6 +975,20 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect Large Inbound File Transfers Over HTTP
+>index=bro sourcetype=corelight_http | where resp_mime_types != "text/html" AND resp_body_len > 1000000 | stats count, avg(resp_body_len), max(resp_body_len) by id.orig_h, id.resp_h, uri, resp_mime_types
+>
+># Detect Inbound PE or Executable Files via HTTP
+>index=bro sourcetype=corelight_files | where mime_type="application/x-dosexec" AND direction="inbound" | stats count by src_ip, dest_ip, filename, mime_type
+>
+># Detect Inbound Transfers Using SMB Protocol
+>index=bro sourcetype=corelight_smb_files | where action="read" AND fuid!="-" | stats count by id.orig_h, id.resp_h, name
+>
+># Detect External Downloads from Rare or Unknown User-Agents
+>index=bro sourcetype=corelight_http | stats count by user_agent | where count < 5 | join type=inner user_agent [search index=bro sourcetype=corelight_http | where resp_body_len > 100000 | fields user_agent, id.orig_h, id.resp_h, uri]
+>
+># Detect Files with Unknown Hashes or Rare Fingerprints
+>index=bro sourcetype=corelight_files | stats count by sha256, src_ip, dest_ip, filename | where count < 3
 >
 >```
 ></details>
@@ -849,6 +1024,17 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect Initial Small Payload Followed by Larger Transfer
+>index=bro sourcetype=corelight_http | stats earliest(_time) as first_seen, latest(_time) as last_seen, values(resp_body_len) as body_sizes, values(uri) as uris by id.orig_h, id.resp_h | eval small=mvfilter(body_sizes < 5000), large=mvfilter(body_sizes > 1000000) | where mvcount(small) > 0 AND mvcount(large) > 0
+>
+># Detect C2 That Changes Protocols After Initial Beacon
+>index=bro (sourcetype=corelight_dns OR sourcetype=corelight_ssl OR sourcetype=corelight_http) | stats values(sourcetype) as protocols by id.orig_h, id.resp_h | where mvcount(protocols) > 1
+>
+># Detect Downloads of Scripting Components Followed by Connections
+>index=bro sourcetype=corelight_files | where filename LIKE "%.js" OR filename LIKE "%.vbs" OR filename LIKE "%.ps1" | stats values(dest_ip) as destinations by src_ip | join type=inner src_ip [search index=bro sourcetype=corelight_conn | stats values(dest_ip) as conn_dest by src_ip] | eval overlap=mvfilter(destinations=conn_dest) | where mvcount(overlap) > 0
+>
+># Detect Delay Between Small Request and Large Response
+>index=bro sourcetype=corelight_http | sort 0 src_ip, dest_ip, _time | streamstats current=f last(resp_body_len) as last_size last(_time) as last_time by src_ip, dest_ip | eval time_diff=_time - last_time | where last_size < 1000 AND resp_body_len > 1000000 AND time_diff < 600
 >
 >```
 ></details>
@@ -888,6 +1074,17 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect Suspicious ICMP Communication Patterns
+>index=bro sourcetype=corelight_icmp | stats count, values(icmp_type) as icmp_types by id.orig_h, id.resp_h | where count > 100 AND mvcount(icmp_types) > 1
+>
+># Detect TCP Traffic Over Non-Standard Ports
+>index=bro sourcetype=corelight_conn | where proto="tcp" AND (id.resp_p=53 OR id.resp_p=123 OR id.resp_p=443) | stats count, avg(duration), values(service) by id.orig_h, id.resp_h, id.resp_p | where isnull(service) OR service="-"
+>
+># Detect DNS Tunneling via High Volume or Size
+>index=bro sourcetype=corelight_dns | stats count, avg(length(query)) as avg_len, max(length(query)) as max_len by id.orig_h, query | where count > 100 OR avg_len > 50 OR max_len > 100
+>
+># Detect Abnormal Protocol Usage with No Associated Service
+>index=bro sourcetype=corelight_conn | where service="-" AND (proto="udp" OR proto="tcp") | stats count by id.orig_h, id.resp_h, id.resp_p, proto
 >
 >```
 ></details>
@@ -921,6 +1118,17 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect Encrypted Traffic on Non-Standard Ports
+>index=bro sourcetype=corelight_ssl | where id.resp_p NOT IN (443, 8443, 993, 995) | stats count by id.orig_h, id.resp_h, id.resp_p, ja3, subject
+>
+># Detect SSH Connections on Non-Standard Ports
+>index=bro sourcetype=corelight_ssh | where id.resp_p != 22 | stats count by id.orig_h, id.resp_h, id.resp_p, server_host_key_alg
+>
+># Detect HTTP Traffic on Uncommon Ports
+>index=bro sourcetype=corelight_http | where id.resp_p NOT IN (80, 443, 8080, 8443) | stats count by id.orig_h, id.resp_h, id.resp_p, uri
+>
+># Detect High Volume Traffic to Rare Ports
+>index=bro sourcetype=corelight_conn | stats count by id.orig_h, id.resp_p | where count > 1000 AND id.resp_p NOT IN (80, 443, 22, 53, 123, 8080, 8443)
 >
 >```
 ></details>
@@ -961,6 +1169,17 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect DNS Tunneling via High Volume or Large Queries
+>index=bro sourcetype=corelight_dns | stats count, avg(len(query)) as avg_len, max(len(query)) as max_len by id.orig_h | where count > 500 OR avg_len > 50 OR max_len > 100
+>
+># Detect ICMP Traffic with Large or Unusual Payloads
+>index=bro sourcetype=corelight_icmp | stats avg(payload_size) as avg_payload, max(payload_size) as max_payload by id.orig_h, id.resp_h | where avg_payload > 100 OR max_payload > 200
+>
+># Detect TCP or UDP Traffic on Unusual Ports with No Known Service
+>index=bro sourcetype=corelight_conn | where service="-" AND (proto="tcp" OR proto="udp") | stats count by id.orig_h, id.resp_p, proto | where count > 100
+>
+># Detect Protocol Anomalies Using JA3 Fingerprints
+>index=bro sourcetype=corelight_ssl | stats count by ja3 | where count < 10
 >
 >```
 ></details>
@@ -997,6 +1216,17 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect Connections to Known Proxy Services
+>index=bro sourcetype=corelight_conn | lookup proxy_list.csv ip as id.resp_h OUTPUT ip as proxy_ip | where isnotnull(proxy_ip) | stats count by id.orig_h, id.resp_h, dest_port
+>
+># Detect HTTP CONNECT Method Usage
+>index=bro sourcetype=corelight_http | search method=CONNECT | stats count by src_ip, dest_ip, uri
+>
+># Detect Unusual Proxy-Like Behavior via Multiple Protocols
+>index=bro sourcetype=corelight_conn | stats values(dest_port) as ports, count by id.orig_h | where mvcount(ports) > 5
+>
+># Detect Anomalous User-Agent Strings Suggesting Proxy
+>index=bro sourcetype=corelight_http | stats count by user_agent | where count < 10
 >
 >```
 ></details>
@@ -1027,7 +1257,6 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
->>
 >>```
 >></details>
 ></details>
@@ -1060,6 +1289,8 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect Use of Internal Web Proxies
+>>index=bro sourcetype=corelight_http | lookup internal_web_proxies.csv ip as id.resp_h OUTPUT ip as proxy_ip | where isnotnull(proxy_ip) | stats count by id.orig_h, id.resp_h, uri
 >>
 >>```
 >></details>
@@ -1093,6 +1324,8 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect Proxy via Internal Proxy Tools (e.g., SOCKS Proxy)
+>>index=bro sourcetype=corelight_conn | where dest_port IN (1080, 1081) | stats count by id.orig_h, id.resp_h, dest_port
 >>
 >>```
 >></details>
@@ -1132,6 +1365,8 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect External Proxy or VPN Connections
+>>index=bro (sourcetype=corelight_ssl OR sourcetype=corelight_ssh) | lookup proxy_vpn_list.csv ip as id.resp_h OUTPUT ip as proxy_ip | where isnotnull(proxy_ip) | stats count by id.orig_h, id.resp_h, dest_port
 >>
 >>```
 >></details>
@@ -1175,6 +1410,14 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect Connections to Common Remote Access Software (RAS) Ports
+>index=bro sourcetype=corelight_conn | where id.resp_p IN (3389, 5900, 5938) | stats count by id.orig_h, id.resp_h, id.resp_p
+>
+># Detect Outbound RDP Sessions
+>index=bro sourcetype=corelight_rdp | stats count by id.orig_h, id.resp_h
+>
+># Detect VNC Traffic
+>index=bro sourcetype=corelight_conn | where id.resp_p=5900 | stats count by id.orig_h, id.resp_h
 >
 >```
 ></details>
@@ -1209,6 +1452,8 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect TeamViewer Network Connections
+>>index=bro sourcetype=corelight_conn | lookup teamviewer_ips.csv ip as id.resp_h OUTPUT ip as teamviewer_ip | where isnotnull(teamviewer_ip) | stats count by id.orig_h, id.resp_h
 >>
 >>```
 >></details>
@@ -1240,6 +1485,8 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect Remote Desktop Protocol Enumeration or Brute Force
+>>index=bro sourcetype=corelight_rdp | stats count by id.orig_h, id.resp_h | where count > 10
 >>
 >>```
 >></details>
@@ -1273,6 +1520,8 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect AnyDesk Remote Access Traffic
+>>index=bro sourcetype=corelight_conn | lookup anydesk_ips.csv ip as id.resp_h OUTPUT ip as anydesk_ip | where isnotnull(anydesk_ip) | stats count by id.orig_h, id.resp_h
 >>
 >>```
 >></details>
@@ -1317,6 +1566,11 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect DNS-Based Signaling
+>index=bro sourcetype=corelight_dns | stats count by query, src_ip | where query LIKE "%signal%" OR query LIKE "%cmd%" OR query LIKE "%control%"
+>
+># Detect HTTP Signaling Patterns
+>index=bro sourcetype=corelight_http | search uri_path="*cmd*" OR uri_query="*signal*" | stats count by src_ip, uri_path, uri_query
 >
 >```
 ></details>
@@ -1350,6 +1604,8 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect C2 Using DNS TXT Records for Signaling
+>>index=bro sourcetype=corelight_dns | where query_type="TXT" | stats count by query, src_ip
 >>
 >>```
 >></details>
@@ -1384,6 +1640,8 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect HTTP POST Requests with Encoded Command Data
+>>index=bro sourcetype=corelight_http | search method=POST | where like(body, "%base64%") OR like(body, "%=\r\ %") | stats count by src_ip, uri_path
 >>
 >>```
 >></details>
@@ -1419,6 +1677,11 @@ Command and Control consists of techniques that adversaries may use to communica
 ><details><summary>SPL</summary>
 >
 >```spl
+># Detect Suspicious Web Service Usage Over HTTP/S
+>index=bro sourcetype=corelight_http OR sourcetype=corelight_ssl | stats count by src_ip, dest_ip, uri, user_agent | where count > 100
+>
+># Detect Access to Cloud Storage Services
+>index=bro sourcetype=corelight_http OR sourcetype=corelight_ssl | search uri="*amazonaws.com*" OR uri="*blob.core.windows.net*" OR uri="*googleapis.com*" | stats count by src_ip, uri
 >
 >```
 ></details>
@@ -1451,6 +1714,8 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect Use of Social Media or Messaging Web Services
+>>index=bro sourcetype=corelight_http OR sourcetype=corelight_ssl | search uri="*facebook.com*" OR uri="*twitter.com*" OR uri="*telegram.org*" | stats count by src_ip, uri
 >>
 >>```
 >></details>
@@ -1485,6 +1750,8 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect Use of Web Shells via HTTP Requests
+>>index=bro sourcetype=corelight_http | search uri_path IN ("*/shell.php", "*/cmd.php", "*/admin.cgi") AND method=POST | stats count by src_ip, uri_path
 >>
 >>```
 >></details>
@@ -1518,8 +1785,9 @@ Command and Control consists of techniques that adversaries may use to communica
 >><details><summary>SPL</summary>
 >>
 >>```spl
+>># Detect Use of Popular File Sharing Services
+>>index=bro sourcetype=corelight_http OR sourcetype=corelight_ssl | search uri="*dropbox.com*" OR uri="*drive.google.com*" OR uri="*mega.nz*" | stats count by src_ip, uri
 >>
 >>```
 >></details>
 ></details>
->
