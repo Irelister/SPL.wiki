@@ -30,19 +30,13 @@ Command and Control consists of techniques that adversaries may use to communica
 >
 >```spl
 ># Detect Unusual HTTP Traffic Patterns
->index=bro sourcetype=corelight_http 
-| stats count by src_ip, uri_path, user_agent 
-| where count > 100
+>index=bro sourcetype=corelight_http | stats count by src_ip, uri_path, user_agent | where count > 100
 >
 ># Detect Suspicious DNS Query Activity
->index=bro sourcetype=corelight_dns 
-| stats count by query, src_ip 
-| where count > 200
+>index=bro sourcetype=corelight_dns | stats count by query, src_ip | where count > 200
 >
 ># Detect Malicious SSL/TLS Connections
->index=bro sourcetype=corelight_ssl 
-| stats count by ja3, subject 
-| where count < 10
+>index=bro sourcetype=corelight_ssl | stats count by ja3, subject | where count < 10
 >
 >```
 ></details>
@@ -77,9 +71,7 @@ Command and Control consists of techniques that adversaries may use to communica
 >>
 >>```spl
 >># Detect DNS Protocol for C2
->>index=bro sourcetype=corelight_dns 
-| stats count by src_ip, query 
-| where count > 100
+>>index=bro sourcetype=corelight_dns | stats count by src_ip, query | where count > 100
 >>
 >>```
 >></details>
@@ -113,8 +105,7 @@ Command and Control consists of techniques that adversaries may use to communica
 >>
 >>```spl
 >># Detect File Transfer Protocols (FTP/SFTP)
->>index=bro sourcetype=corelight_ftp OR sourcetype=corelight_sftp 
-| stats count by src_ip, dest_ip
+>>index=bro sourcetype=corelight_ftp OR sourcetype=corelight_sftp | stats count by src_ip, dest_ip
 >>
 >>```
 >></details>
@@ -148,8 +139,7 @@ Command and Control consists of techniques that adversaries may use to communica
 >>
 >>```spl
 >># Detect Mail Protocols (SMTP/IMAP/POP3)
->>index=bro sourcetype=corelight_smtp OR sourcetype=corelight_imap OR sourcetype=corelight_pop3 
-| stats count by src_ip, dest_ip
+>>index=bro sourcetype=corelight_smtp OR sourcetype=corelight_imap OR sourcetype=corelight_pop3 | stats count by src_ip, dest_ip
 >>
 >>```
 >></details>
@@ -216,8 +206,7 @@ Command and Control consists of techniques that adversaries may use to communica
 >>
 >>```spl
 >># Detect Web Protocols (HTTP/HTTPS) for C2
->>index=bro sourcetype=corelight_http OR sourcetype=corelight_ssl 
-| stats count by src_ip, dest_ip, uri
+>>index=bro sourcetype=corelight_http OR sourcetype=corelight_ssl | stats count by src_ip, dest_ip, uri
 >>
 >>```
 >></details>
@@ -348,15 +337,10 @@ Command and Control consists of techniques that adversaries may use to communica
 >
 >```spl
 ># Detect Base64 Encoded Data in HTTP Requests
->index=bro sourcetype=corelight_http 
-| search body="*base64*" OR body="*=?*" 
-| stats count by src_ip, uri_path
+>index=bro sourcetype=corelight_http | search body="*base64*" OR body="*=?*" | stats count by src_ip, uri_path
 >
 ># Detect High Entropy Data in DNS Queries
->index=bro sourcetype=corelight_dns 
-| eval entropy=entropy(query) 
-| where entropy > 3.5 
-| stats count by src_ip, query
+>index=bro sourcetype=corelight_dns | eval entropy=entropy(query) | where entropy > 3.5 | stats count by src_ip, query
 >
 >```
 ></details>
@@ -386,9 +370,7 @@ Command and Control consists of techniques that adversaries may use to communica
 >>
 >>```spl
 >># Detect Hex Encoding
->>index=bro sourcetype=corelight_http 
-| regex body="[0-9a-fA-F]{40,}" 
-| stats count by src_ip
+>>index=bro sourcetype=corelight_http | regex body="[0-9a-fA-F]{40,}" | stats count by src_ip
 >>
 >>```
 >></details>
@@ -419,9 +401,7 @@ Command and Control consists of techniques that adversaries may use to communica
 >>
 >>```spl
 >># Detect Base64 Encoding
->>index=bro (sourcetype=corelight_http OR sourcetype=corelight_dns) 
-| search body="*base64*" OR query="*base64*" 
-| stats count by src_ip
+>>index=bro (sourcetype=corelight_http OR sourcetype=corelight_dns) | search body="*base64*" OR query="*base64*" | stats count by src_ip
 >>
 >>```
 >></details>
@@ -1791,3 +1771,4 @@ Command and Control consists of techniques that adversaries may use to communica
 >>```
 >></details>
 ></details>
+>
